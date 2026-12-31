@@ -80,6 +80,7 @@ const companyFields = {
   establishedYear: z.number().int().min(1900).max(currentYear).nullable().optional(),
   logoId: z.string().uuid().nullable().optional(),
   bannerId: z.string().uuid().nullable().optional(),
+  bannerMobileId: z.string().uuid().nullable().optional(),
   featured: z.boolean().optional(),
   sortOrder: z.number().int().min(0).max(10000).optional(),
   mission: z.string().trim().max(2000).nullable().optional(),

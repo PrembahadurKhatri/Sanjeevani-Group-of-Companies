@@ -27,7 +27,7 @@ export type CompanyProfileData = {
     description: string; fullDescription: string | null; keyFacts: { label: string; value: string }[];
     background: string | null; history: string | null; mission: string | null; vision: string | null; coreValues: string[]; philosophy: string | null;
     services: string[];
-    logo: Img; banner: Img;
+    logo: Img; banner: Img; bannerMobile: Img;
     website: string | null; email: string | null; phone: string | null;
     registeredAddress: string | null; officeHours: string | null; mapUrl: string | null;
     social: { label: string; href: string }[];
@@ -72,6 +72,7 @@ export async function loadCompanyProfile(slug: string, options: { preview?: bool
       sector: { select: { slug: true, name: true } },
       logo: image,
       banner: image,
+      bannerMobile: image,
       locations: { orderBy: [{ isPrimary: "desc" }, { name: "asc" }], include: { image } },
       offerings: { where: { status: shown }, include: { image }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] },
       achievements: { where: { status: shown }, include: { image }, orderBy: [{ sortOrder: "asc" }, { date: "desc" }] },
@@ -159,7 +160,8 @@ export async function loadCompanyProfile(slug: string, options: { preview?: bool
       philosophy: company.philosophy,
       services: company.services,
       logo: img(company.logo, `${company.name} logo`),
-      banner: img(company.banner, company.name) ?? (bundledProfile?.photo ? { url: bundledProfile.photo, alt: company.name } : null),
+      banner: img(company.banner, company.name) ?? img(company.bannerMobile, company.name) ?? (bundledProfile?.photo ? { url: bundledProfile.photo, alt: company.name } : null),
+      bannerMobile: img(company.bannerMobile, company.name),
       website: toWebsiteUrl(company.website ?? bundled?.website) ?? null,
       email: company.email,
       phone: company.phone,

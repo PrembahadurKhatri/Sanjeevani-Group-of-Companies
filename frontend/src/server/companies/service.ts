@@ -18,6 +18,7 @@ const companyInclude = {
   sector: { select: { id: true, slug: true, name: true } },
   logo: image,
   banner: image,
+  bannerMobile: image,
   shareImage: image,
   locations: { orderBy: [{ isPrimary: "desc" }, { name: "asc" }], include: { image } },
 } satisfies Prisma.CompanyInclude;
@@ -42,6 +43,7 @@ export function toPublicCompany(row: CompanyRow) {
     establishedYear: row.establishedYear,
     logo: row.logo,
     banner: row.banner,
+    bannerMobile: row.bannerMobile,
     featured: row.featured,
     mission: row.mission,
     vision: row.vision,
@@ -106,11 +108,11 @@ export async function getAdminCompany(user: SessionUser, id: string) {
   return company;
 }
 
-async function assertReferences(db: Prisma.TransactionClient, input: { sectorId?: string | null; logoId?: string | null; bannerId?: string | null; shareImageId?: string | null }) {
+async function assertReferences(db: Prisma.TransactionClient, input: { sectorId?: string | null; logoId?: string | null; bannerId?: string | null; bannerMobileId?: string | null; shareImageId?: string | null }) {
   if (input.sectorId && !(await db.sector.findUnique({ where: { id: input.sectorId }, select: { id: true } }))) {
     throw badRequest("The selected sector does not exist.");
   }
-  for (const [field, id] of [["logo", input.logoId], ["banner", input.bannerId], ["sharing", input.shareImageId]] as const) {
+  for (const [field, id] of [["logo", input.logoId], ["banner", input.bannerId], ["phone cover", input.bannerMobileId], ["sharing", input.shareImageId]] as const) {
     if (!id) continue;
     const media = await db.mediaAsset.findUnique({ where: { id }, select: { kind: true } });
     if (!media || media.kind !== "IMAGE") throw badRequest(`The selected ${field} image does not exist.`);
@@ -161,6 +163,7 @@ export async function createCompany(user: SessionUser, input: CompanyCreateInput
         establishedYear: input.establishedYear ?? null,
         logoId: input.logoId ?? null,
         bannerId: input.bannerId ?? null,
+        bannerMobileId: input.bannerMobileId ?? null,
         featured: input.featured ?? false,
         sortOrder: input.sortOrder ?? 0,
         mission: input.mission ?? null,

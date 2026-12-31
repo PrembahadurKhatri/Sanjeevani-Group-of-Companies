@@ -1787,6 +1787,9 @@ html.motion-ready .home-main [data-reveal]:not(.is-revealed) { opacity: 0; trans
 .site-footer-bottom nav { display: flex; gap: 14px; }
 .site-footer-bottom nav a { color: #fff; font-size: 16px; transition: color .2s; }
 .site-footer-bottom nav a:hover { color: #0d1f10; }
+.site-footer-credit { flex-basis: 100%; text-align: center; opacity: .85; font-size: 14px !important; }
+.site-footer-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer-credit a:hover { color: #0d1f10; }
 @media (max-width: 1050px) {
   .site-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer-about { grid-column: 1 / -1; }

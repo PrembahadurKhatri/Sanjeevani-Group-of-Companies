@@ -86,6 +86,7 @@ export default function GroupFooter() {
             <Link href="/terms-of-use">Terms &amp; Condition</Link>
             <Link href="/faq">FAQ</Link>
           </nav>
+          <small className="site-footer-credit">Built by <a href="https://asva.com.np/" target="_blank" rel="noopener">asva.com.np</a></small>
         </div>
       </div>
     </footer>

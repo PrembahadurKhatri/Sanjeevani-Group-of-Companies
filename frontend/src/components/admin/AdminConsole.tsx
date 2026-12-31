@@ -4,13 +4,25 @@ import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from
 import GroupEmblem from "@/components/GroupEmblem";
 import { api, ApiError, hasPermission, type Me } from "@/components/admin/api";
 import { LoadingScreen } from "@/components/admin/Loading";
-import { AccountPanel, AuditPanel, SettingsPanel } from "@/components/admin/SystemPanels";
-import { ApplicationsPanel, VacanciesPanel } from "@/components/admin/RecruitmentPanels";
-import { ContactPanel, UsersPanel } from "@/components/admin/PeoplePanels";
-import TrafficChart from "@/components/admin/TrafficChart";
 import { SYSTEM_ROLES } from "@/server/auth/permissions";
-import { BusinessesPanel, CommunityPanel, LeadershipPanel, NewsroomPanel } from "@/components/admin/CmsPanels";
-import ApprovalsPanel from "@/components/admin/ApprovalsPanel";
+import dynamic from "next/dynamic";
+
+// Each section's code is downloaded only when that section is opened, so the
+// console starts quickly instead of loading every panel up front.
+const PanelLoading = () => <p className="adm-muted" role="status">Loading…</p>;
+const AccountPanel = dynamic(() => import("@/components/admin/SystemPanels").then((m) => m.AccountPanel), { loading: PanelLoading });
+const AuditPanel = dynamic(() => import("@/components/admin/SystemPanels").then((m) => m.AuditPanel), { loading: PanelLoading });
+const SettingsPanel = dynamic(() => import("@/components/admin/SystemPanels").then((m) => m.SettingsPanel), { loading: PanelLoading });
+const ApplicationsPanel = dynamic(() => import("@/components/admin/RecruitmentPanels").then((m) => m.ApplicationsPanel), { loading: PanelLoading });
+const VacanciesPanel = dynamic(() => import("@/components/admin/RecruitmentPanels").then((m) => m.VacanciesPanel), { loading: PanelLoading });
+const ContactPanel = dynamic(() => import("@/components/admin/PeoplePanels").then((m) => m.ContactPanel), { loading: PanelLoading });
+const UsersPanel = dynamic(() => import("@/components/admin/PeoplePanels").then((m) => m.UsersPanel), { loading: PanelLoading });
+const TrafficChart = dynamic(() => import("@/components/admin/TrafficChart"), { ssr: false });
+const BusinessesPanel = dynamic(() => import("@/components/admin/CmsPanels").then((m) => m.BusinessesPanel), { loading: PanelLoading });
+const CommunityPanel = dynamic(() => import("@/components/admin/CmsPanels").then((m) => m.CommunityPanel), { loading: PanelLoading });
+const LeadershipPanel = dynamic(() => import("@/components/admin/CmsPanels").then((m) => m.LeadershipPanel), { loading: PanelLoading });
+const NewsroomPanel = dynamic(() => import("@/components/admin/CmsPanels").then((m) => m.NewsroomPanel), { loading: PanelLoading });
+const ApprovalsPanel = dynamic(() => import("@/components/admin/ApprovalsPanel"), { loading: PanelLoading });
 
 type TabKey = "dashboard" | "applications" | "vacancies" | "businesses" | "leadership" | "newsroom" | "community" | "approvals" | "contact" | "users" | "audit" | "settings" | "account";
 type Group = "Overview" | "Organization" | "Website" | "Recruitment" | "Communications" | "Administration";

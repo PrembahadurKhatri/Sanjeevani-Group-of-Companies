@@ -208,6 +208,9 @@ model Company {
   logo              MediaAsset?     @relation("CompanyLogo", fields: [logoId], references: [id], onDelete: SetNull)
   bannerId          String?         @db.Uuid
   banner            MediaAsset?     @relation("CompanyBanner", fields: [bannerId], references: [id], onDelete: SetNull)
+  // Cover image for phones; the desktop cover is used when empty.
+  bannerMobileId    String?         @db.Uuid
+  bannerMobile      MediaAsset?     @relation("CompanyBannerMobile", fields: [bannerMobileId], references: [id], onDelete: SetNull)
   featured          Boolean         @default(false)
   mission           String?
   vision            String?
@@ -490,29 +493,30 @@ model MediaAsset {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  sectorImages     Sector[]               @relation("SectorImage")
-  companyLogos     Company[]              @relation("CompanyLogo")
-  companyBanners   Company[]              @relation("CompanyBanner")
-  companyShares    Company[]              @relation("CompanyShareImage")
-  storyMedia       StoryMedia[]           @relation("StoryMediaImage")
-  communityLogos   CommunityProgram[]     @relation("CommunityProgramLogo")
-  communityPhotos  CommunityProgram[]     @relation("CommunityProgramPhoto")
-  communityGallery CommunityGalleryItem[] @relation("CommunityGalleryImage")
-  locationImages   Location[]             @relation("LocationImage")
-  offeringImages   CompanyOffering[]      @relation("CompanyOfferingImage")
-  achievementImgs  CompanyAchievement[]   @relation("CompanyAchievementImage")
-  relationLogos    CompanyRelation[]      @relation("CompanyRelationLogo")
-  leaderPhotos     Leader[]
-  careerAreaImages CareerArea[]
-  newsCovers       NewsArticle[]
-  eventCovers      Event[]
-  galleryItems     GalleryItem[]
-  videoThumbnails  Video[]                @relation("VideoThumbnail")
-  videoFiles       Video[]                @relation("VideoFile")
-  homepageSlides   HomepageSlide[]
-  keySectors       KeySector[]
-  impactPillars    ImpactPillar[]
-  noticeFiles      Notice[]
+  sectorImages         Sector[]               @relation("SectorImage")
+  companyLogos         Company[]              @relation("CompanyLogo")
+  companyBanners       Company[]              @relation("CompanyBanner")
+  companyBannersMobile Company[]              @relation("CompanyBannerMobile")
+  companyShares        Company[]              @relation("CompanyShareImage")
+  storyMedia           StoryMedia[]           @relation("StoryMediaImage")
+  communityLogos       CommunityProgram[]     @relation("CommunityProgramLogo")
+  communityPhotos      CommunityProgram[]     @relation("CommunityProgramPhoto")
+  communityGallery     CommunityGalleryItem[] @relation("CommunityGalleryImage")
+  locationImages       Location[]             @relation("LocationImage")
+  offeringImages       CompanyOffering[]      @relation("CompanyOfferingImage")
+  achievementImgs      CompanyAchievement[]   @relation("CompanyAchievementImage")
+  relationLogos        CompanyRelation[]      @relation("CompanyRelationLogo")
+  leaderPhotos         Leader[]
+  careerAreaImages     CareerArea[]
+  newsCovers           NewsArticle[]
+  eventCovers          Event[]
+  galleryItems         GalleryItem[]
+  videoThumbnails      Video[]                @relation("VideoThumbnail")
+  videoFiles           Video[]                @relation("VideoFile")
+  homepageSlides       HomepageSlide[]
+  keySectors           KeySector[]
+  impactPillars        ImpactPillar[]
+  noticeFiles          Notice[]
 }
 
 // Private files (CVs etc.). Never served publicly: downloads go through an
