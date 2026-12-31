@@ -1,10 +1,12 @@
 // The site's public address, used for canonical links, the sitemap and
-// social-share previews. SITE_URL wins; on Vercel the production domain is
-// used automatically when SITE_URL is not set.
+// social-share previews. On Vercel it is the project's production domain
+// (Vercel switches this to a custom domain automatically once one is added),
+// so search engines index the live Vercel site even though SITE_URL there
+// points at an older Render copy. Elsewhere SITE_URL is used.
 export const siteOrigin = (
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
   process.env.SITE_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
   "https://sanjeevani.com.np"
 ).replace(/\/+$/, "");
 
