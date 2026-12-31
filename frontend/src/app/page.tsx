@@ -11,6 +11,7 @@ import BusinessNavMenu from "@/components/BusinessNavMenu";
 import CareersNavMenu from "@/components/CareersNavMenu";
 import AboutNavMenu from "@/components/AboutNavMenu";
 import SocialLinks from "@/components/SocialLinks";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
 
 type DirectoryResponse = { data: Business[]; message?: string };
@@ -473,6 +474,7 @@ export default function HomePage() {
             <SocialLinks className="mobile-nav-social-links" />
           </nav>
           <SocialLinks className="header-social-links" />
+          <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>
       </header>

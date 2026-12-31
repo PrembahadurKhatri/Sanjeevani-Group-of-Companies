@@ -30,6 +30,7 @@ import type { ArticleData, NewsroomData } from "@/server/public/newsroom";
 import type { CommunityData } from "@/server/public/community";
 import { getYouTubeId } from "@/data/newsroom";
 import SocialLinks from "@/components/SocialLinks";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
 import { faqs } from "@/data/faqs";
 
@@ -659,6 +660,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
             <SocialLinks className="mobile-nav-social-links" />
           </nav>
           <SocialLinks className="header-social-links" />
+          <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>
       </header>

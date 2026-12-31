@@ -6,8 +6,8 @@ import "./leaders.css";
 import "./careers.css";
 import "./gallery.css";
 import "./company-profile.css";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 import VisitTracker from "@/components/VisitTracker";
+import MotionReady from "@/components/MotionReady";
 
 const siteOrigin = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://sanjeevani.com.np";
 
@@ -31,8 +31,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-body">
-        <ThemeSwitcher />
         <VisitTracker />
+        <MotionReady />
         {children}
       </body>
     </html>

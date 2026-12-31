@@ -237,7 +237,9 @@
   .cr-toolbar { grid-template-columns: 1fr 1fr; }
   .cr-search { grid-column: 1 / -1; }
   .vc-form-grid { grid-template-columns: 1fr; }
-  .vc-form-intro { position: static; }
+  /* relative, not static: keeps the panel's decorative glow (::after,
+     right: -90px) clipped inside it instead of widening the page on phones. */
+  .vc-form-intro { position: relative; top: auto; }
   .vd-grid { grid-template-columns: 1fr; }
   .vd-card { position: static; }
 }

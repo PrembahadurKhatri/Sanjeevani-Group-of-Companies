@@ -404,7 +404,8 @@
 .cxp-related { padding-top: var(--section-gap); }
 
 /* ---------- reveal on scroll ---------- */
-.cxp-reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+html.motion-ready .cxp-reveal:not(.is-in) { opacity: 0; transform: translateY(14px); }
+.cxp-reveal { transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); }
 .cxp-reveal.is-in { opacity: 1; transform: none; }
 
 @media (max-width: 64rem) {
@@ -524,10 +525,10 @@
 
 
 /* ---------- Entrance and scroll animations (Newsroom, Gallery, Community, Careers) ---------- */
-.rv { opacity: 0; transform: translateY(32px) scale(.985); transition: opacity .75s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms), transform .75s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms); }
+.rv { opacity: 0; transform: translateY(16px) scale(.99); transition: opacity .375s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms), transform .375s cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms); }
 .rv.rv-in { opacity: 1; transform: none; }
-.page-anim .mission-hero-tag { animation: page-hero-in .8s cubic-bezier(.2,.8,.2,1) both; }
-.page-anim .mission-hero-text { animation: page-hero-in .9s cubic-bezier(.2,.8,.2,1) .18s both; }
+.page-anim .mission-hero-tag { animation: page-hero-in .4s cubic-bezier(.2,.8,.2,1) both; }
+.page-anim .mission-hero-text { animation: page-hero-in .45s cubic-bezier(.2,.8,.2,1) .09s both; }
 .page-anim .section-page-hero::after { animation: page-hero-veil 1.2s ease both; }
 @keyframes page-hero-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes page-hero-veil { from { opacity: 0; } }
