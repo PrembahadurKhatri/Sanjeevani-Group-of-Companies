@@ -23,12 +23,12 @@ type HomeNewsroom = {
 };
 
 const slides = [
-  { label: "Hospital", theme: "hospital", image: "/hospital.jpg", mobileImage: "/mobilehero/hospitalmobile.webp" },
-  { label: "Medical College", theme: "medical-college", image: "/medical%20college.webp", mobileImage: "/herosection/gmc.webp" },
-  { label: "Education", theme: "education", image: "/education.webp", mobileImage: "/herosection/education.webp" },
-  { label: "Agro", theme: "agro", image: "/agro.webp", mobileImage: "/herosection/agroo.webp" },
-  { label: "Construction", theme: "construction", image: "/construction.png", mobileImage: "/herosection/constructionmobile.webp" },
-  { label: "Hydro", theme: "hydro", image: "/hydro.webp", mobileImage: "/herosection/hydro1.webp" },
+  { label: "Hospital", theme: "hospital", image: "/hero/hospital.webp", mobileImage: "/mobilehero/hospitalmobile.webp" },
+  { label: "Medical College", theme: "medical-college", image: "/hero/medical-college.webp", mobileImage: "/herosection/gmc.webp" },
+  { label: "Education", theme: "education", image: "/hero/education.webp", mobileImage: "/herosection/education.webp" },
+  { label: "Agro", theme: "agro", image: "/hero/agro.webp", mobileImage: "/herosection/agroo.webp" },
+  { label: "Construction", theme: "construction", image: "/hero/construction.webp", mobileImage: "/herosection/constructionmobile.webp" },
+  { label: "Hydro", theme: "hydro", image: "/hero/hydro.webp", mobileImage: "/herosection/hydro1.webp" },
 ];
 const slideDuration = 3000;
 

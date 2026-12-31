@@ -3,6 +3,7 @@ import SectionPage from "@/components/SectionPage";
 import { loadSiteVacancies } from "@/server/public/vacancies";
 import { loadNewsroom } from "@/server/public/newsroom";
 import { loadCommunity } from "@/server/public/community";
+import { sectionDescriptions, siteDescription } from "@/lib/site";
 
 const sectionSlugs = [
   "our-story",
@@ -52,9 +53,16 @@ export async function generateMetadata(props: { params: Promise<{ section: strin
     sitemap: "Sitemap",
   };
   const title = titles[params.section];
-  return title
-    ? { title: `${title} | Sanjeevani Group of Companies` }
-    : { title: "Page not found | Sanjeevani Group" };
+  if (!title) return { title: "Page not found | Sanjeevani Group", robots: { index: false } };
+  const fullTitle = `${title} | Sanjeevani Group of Companies`;
+  const description = sectionDescriptions[params.section] ?? siteDescription;
+  const path = `/${params.section}`;
+  return {
+    title: fullTitle,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title: fullTitle, description, url: path, type: "website", siteName: "Sanjeevani Group of Companies", images: ["/og-image.jpg"] },
+  };
 }
 
 // Re-render at most once a minute so vacancy counts follow what HR publishes.

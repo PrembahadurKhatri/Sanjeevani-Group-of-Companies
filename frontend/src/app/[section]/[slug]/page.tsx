@@ -46,7 +46,20 @@ export function generateStaticParams() {
   ];
 }
 
+// Adds a canonical link and a search description to every sub-page.
 export async function generateMetadata(props: { params: Promise<{ section: string; slug: string }> }) {
+  const params = await props.params;
+  const m = (await baseMetadata(props)) as { title?: unknown; description?: string; robots?: unknown; openGraph?: object };
+  const description = m.description ?? (params.section === "careers" ? `Current vacancies at Sanjeevani Group of Companies in ${(m.title as string || "").replace(/ vacancies \|.*$/, "")}. See the roles and apply online.` : params.section === "leadership" ? `${(m.title as string || "").replace(/ \|.*$/, "")}: profile on the Sanjeevani Group of Companies website.` : undefined);
+  return {
+    ...m,
+    ...(description ? { description } : {}),
+    alternates: { canonical: `/${params.section}/${params.slug}` },
+    openGraph: { title: m.title as string, ...(description ? { description } : {}), url: `/${params.section}/${params.slug}`, siteName: "Sanjeevani Group of Companies", images: ["/og-image.jpg"], ...(m.openGraph ?? {}) },
+  };
+}
+
+async function baseMetadata(props: { params: Promise<{ section: string; slug: string }> }) {
   const params = await props.params;
   if (params.section === "newsroom") return { title: `${NEWSROOM_PAGES[params.slug] ?? "Newsroom"} | Sanjeevani Group of Companies` };
   if (params.section === "businesses" && isDatabaseConfigured()) {
