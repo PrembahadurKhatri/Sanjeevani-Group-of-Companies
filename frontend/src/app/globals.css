@@ -2651,6 +2651,9 @@ body:has(.reference-header.is-menu-open) .gmail-contact-button { display: none; 
 }
 .mobile-page-hero-image { display: none; }
 @media (max-width: 780px) {
+  /* Phones never download or paint the desktop banner photo when a phone
+     photo exists: it used to show first, then get covered by the phone one. */
+  .section-page-hero.has-mobile-page-hero { background: #0f2416 !important; }
   .section-page-hero.has-mobile-page-hero .mobile-page-hero-image {
     position: absolute;
     z-index: 0;

@@ -691,6 +691,10 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
           <div className="hero-grid" aria-hidden="true" />
           <div className="section-page-orbit" aria-hidden="true" />
           {mobilePageHeroImage && (
+            // Start fetching the phone banner right away (phones only).
+            <link rel="preload" as="image" href={mobilePageHeroImage} media="(max-width: 780px)" fetchPriority="high" />
+          )}
+          {mobilePageHeroImage && (
             <div
               className="mobile-page-hero-image"
               style={{ "--mobile-page-hero-image": `url("${mobilePageHeroImage}")` } as CSSProperties}

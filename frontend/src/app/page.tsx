@@ -498,6 +498,10 @@ export default function HomePage() {
       </nav>
 
       <main id="top" className="home-main">
+        {/* Fetch the first hero photo straight away: the phone version on
+            phones, the desktop version elsewhere (never both). */}
+        <link rel="preload" as="image" href={slides[0].mobileImage} media="(max-width: 780px)" fetchPriority="high" />
+        <link rel="preload" as="image" href={slides[0].image} media="(min-width: 781px)" fetchPriority="high" />
         <section id="home" className={`reference-hero home-hero hero-category-${slides[slideIndex].theme}`} aria-roledescription="carousel" aria-label="Sanjeevani Group business categories">
           <div
             key={slides[slideIndex].theme}
