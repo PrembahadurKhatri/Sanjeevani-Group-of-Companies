@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import GroupEmblem from "@/components/GroupEmblem";
@@ -16,6 +16,21 @@ import type { SectionKey } from "@/lib/company-sections";
 
 type Img = { url: string; alt: string } | null;
 const remote = (src: string) => /^https?:\/\//.test(src);
+
+// The cover photo: phones get the mobile cover when one is set, and only that
+// file is downloaded (the <picture> source picks one before loading).
+function HeroPhoto({ desktop, mobile }: { desktop: string; mobile: string | null }) {
+  const common = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
+  const { props: wide } = getImageProps({ ...common, src: desktop, unoptimized: remote(desktop) });
+  if (!mobile || mobile === desktop) return <img {...wide} className="cx-hero-photo" alt="" />;
+  const { props: tall } = getImageProps({ ...common, src: mobile, unoptimized: remote(mobile) });
+  return (
+    <picture>
+      <source media="(max-width: 780px)" srcSet={tall.srcSet ?? tall.src} sizes={tall.sizes} />
+      <img {...wide} className="cx-hero-photo" alt="" />
+    </picture>
+  );
+}
 const TIER_LABEL = { BOARD: "Board of directors", EXECUTIVE: "Executive leadership", TEAM: "Management team" } as const;
 const KIND_LABEL: Record<string, string> = { PROJECT: "Project", AWARD: "Award", CERTIFICATION: "Certification", ACHIEVEMENT: "Achievement" };
 const RELATION_LABEL: Record<string, string> = { SUBSIDIARY: "Subsidiary", BRAND: "Brand", DIVISION: "Division", ASSOCIATE: "Associate", PARTNER: "Partner" };
@@ -629,7 +644,7 @@ export default function CompanyProfilePage({ data }: { data: CompanyProfileData 
         </p>
       )}
       <section className="cx-hero" aria-labelledby="cx-name">
-        {c.banner && <Image className="cx-hero-photo" src={c.banner.url} alt="" fill priority sizes="100vw" unoptimized={remote(c.banner.url)} />}
+        {c.banner && <HeroPhoto desktop={c.banner.url} mobile={c.bannerMobile?.url ?? null} />}
         <div className="reference-wrap cx-hero-copy">
           <div className="mission-hero-copy">
             <h1 id="cx-name" className="mission-hero-tag">{c.name}</h1>

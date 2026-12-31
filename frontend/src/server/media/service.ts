@@ -68,7 +68,7 @@ export async function deleteMedia(actor: SessionUser, id: string, meta: Meta) {
     include: {
       _count: {
         select: {
-          sectorImages: true, companyLogos: true, companyBanners: true, leaderPhotos: true, careerAreaImages: true, newsCovers: true,
+          sectorImages: true, companyLogos: true, companyBanners: true, companyBannersMobile: true, leaderPhotos: true, careerAreaImages: true, newsCovers: true,
           eventCovers: true, galleryItems: true, videoThumbnails: true, videoFiles: true, homepageSlides: true, keySectors: true,
           impactPillars: true, noticeFiles: true,
         },
