@@ -3271,3 +3271,19 @@ img[src*="companylogo"] { object-fit: contain !important; background: #fff; padd
 /* Already on screen when scripts loaded: show as-is, no entrance replay. */
 .reveal-instant, .reveal-instant * { animation: none !important; transition: none !important; }
 
+
+/* Page loader: only appears when a page is slow (fades in after .5s), so
+   quick page changes never flash it. The emblem turns slowly inside a
+   sweeping green ring. */
+.page-loader { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--bg); opacity: 0; animation: page-loader-in .35s ease .5s forwards; }
+.page-loader-mark { width: 104px; height: 104px; position: relative; display: grid; place-items: center; }
+.page-loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #8cc63f26; border-top-color: #8cc63f; border-right-color: #3a7020; animation: page-loader-spin .9s linear infinite; }
+.page-loader-logo { width: 64px; height: 64px; object-fit: contain; animation: page-loader-turn 2.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+.page-loader-text { color: var(--ink); font: 600 13px/1 var(--font-display); letter-spacing: .28em; text-transform: uppercase; opacity: .7; animation: page-loader-pulse 1.6s ease-in-out infinite; }
+@keyframes page-loader-in { to { opacity: 1; } }
+@keyframes page-loader-spin { to { transform: rotate(360deg); } }
+@keyframes page-loader-turn { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(.92); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes page-loader-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-ring, .page-loader-logo, .page-loader-text { animation: none; }
+}
