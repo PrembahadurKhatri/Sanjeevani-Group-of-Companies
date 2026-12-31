@@ -54,6 +54,22 @@ const mobilePageHeroImages: Record<string, string> = {
   gallery: "/news/gallerymobile.webp",
 };
 
+// Each page's desktop banner photo (set as a CSS background in globals.css).
+// Listed here too so the browser can start downloading it immediately instead
+// of waiting until the stylesheet has loaded and the banner is laid out.
+const desktopPageHeroImages: Record<string, string> = {
+  "about-us": "/hero/page-about.webp",
+  "our-story": "/hero/page-story.webp",
+  "mission-vision-values": "/hero/page-story.webp",
+  leadership: "/hero/page-team.webp",
+  chairman: "/hero/page-leadership.webp",
+  businesses: "/hero/page-businesses.webp",
+  community: "/hero/page-community.webp",
+  newsroom: "/hero/page-newsroom.webp",
+  gallery: "/hero/page-gallery.webp",
+  careers: "/hero/page-careers.webp",
+};
+
 
 // TODO: add each foundation's real logo (in /public), photo, description and website.
 // "Know more" opens the website; until one is set it links to the Contact page.
@@ -693,6 +709,10 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
           {mobilePageHeroImage && (
             // Start fetching the phone banner right away (phones only).
             <link rel="preload" as="image" href={mobilePageHeroImage} media="(max-width: 780px)" fetchPriority="high" />
+          )}
+          {desktopPageHeroImages[section] && (
+            // Desktop banner; on phones too when the page has no phone photo.
+            <link rel="preload" as="image" href={desktopPageHeroImages[section]} media={mobilePageHeroImage ? "(min-width: 781px)" : undefined} fetchPriority="high" />
           )}
           {mobilePageHeroImage && (
             <div
