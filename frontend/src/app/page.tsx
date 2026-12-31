@@ -11,6 +11,7 @@ import BusinessNavMenu from "@/components/BusinessNavMenu";
 import CareersNavMenu from "@/components/CareersNavMenu";
 import AboutNavMenu from "@/components/AboutNavMenu";
 import SocialLinks from "@/components/SocialLinks";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
 
 type DirectoryResponse = { data: Business[]; message?: string };
@@ -22,12 +23,12 @@ type HomeNewsroom = {
 };
 
 const slides = [
-  { label: "Hospital", theme: "hospital", image: "/hospital.jpg", mobileImage: "/mobilehero/hospitalmobile.png" },
-  { label: "Medical College", theme: "medical-college", image: "/medical%20college.jpg", mobileImage: "/herosection/gmc.png" },
-  { label: "Education", theme: "education", image: "/education.jpg", mobileImage: "/herosection/education.png" },
-  { label: "Agro", theme: "agro", image: "/agro.png", mobileImage: "/herosection/agroo.png" },
-  { label: "Construction", theme: "construction", image: "/construction.png", mobileImage: "/herosection/constructionmobile.png" },
-  { label: "Hydro", theme: "hydro", image: "/hydro.png", mobileImage: "/herosection/hydro1.png" },
+  { label: "Hospital", theme: "hospital", image: "/hospital.jpg", mobileImage: "/mobilehero/hospitalmobile.webp" },
+  { label: "Medical College", theme: "medical-college", image: "/medical%20college.webp", mobileImage: "/herosection/gmc.webp" },
+  { label: "Education", theme: "education", image: "/education.webp", mobileImage: "/herosection/education.webp" },
+  { label: "Agro", theme: "agro", image: "/agro.webp", mobileImage: "/herosection/agroo.webp" },
+  { label: "Construction", theme: "construction", image: "/construction.png", mobileImage: "/herosection/constructionmobile.webp" },
+  { label: "Hydro", theme: "hydro", image: "/hydro.webp", mobileImage: "/herosection/hydro1.webp" },
 ];
 const slideDuration = 3000;
 
@@ -49,11 +50,11 @@ const navigation = [
 ];
 const introImages = [
   { src: "/hospital.jpg", alt: "Sanjeevani hospital" },
-  { src: "/medical%20college.jpg", alt: "Sanjeevani medical college campus" },
-  { src: "/education.jpg", alt: "Students learning at a Sanjeevani school" },
-  { src: "/agro.png", alt: "Sanjeevani agriculture project" },
+  { src: "/medical%20college.webp", alt: "Sanjeevani medical college campus" },
+  { src: "/education.webp", alt: "Students learning at a Sanjeevani school" },
+  { src: "/agro.webp", alt: "Sanjeevani agriculture project" },
   { src: "/construction.png", alt: "Sanjeevani construction project" },
-  { src: "/hydro.png", alt: "Sanjeevani hydropower project" },
+  { src: "/hydro.webp", alt: "Sanjeevani hydropower project" },
 ];
 
 const homeDemoNewsroom: HomeNewsroom = {
@@ -66,14 +67,14 @@ const homeDemoNewsroom: HomeNewsroom = {
       summary: "Sample homepage news content showing how a healthcare update can appear.",
     },
     {
-      image: "/medical%20college.jpg",
+      image: "/medical%20college.webp",
       alt: "Medical college campus",
       date: "Demo preview",
       title: "Learning for the next generation",
       summary: "Sample homepage news content highlighting education across the group.",
     },
     {
-      image: "/agro.png",
+      image: "/agro.webp",
       alt: "Agriculture project",
       date: "Demo preview",
       title: "Growing stronger communities",
@@ -82,21 +83,21 @@ const homeDemoNewsroom: HomeNewsroom = {
   ],
   events: [
     {
-      image: "/education.jpg",
+      image: "/education.webp",
       alt: "Students at a school",
       date: "Demo preview",
       title: "A day of learning and discovery",
       summary: "Sample event content for a school and community programme.",
     },
     {
-      image: "/impact/impact.jpg",
+      image: "/impact/impact.webp",
       alt: "Community members working in hillside fields",
       date: "Demo preview",
       title: "Working together in our communities",
       summary: "Sample event content celebrating local knowledge and collaboration.",
     },
     {
-      image: "/hydro.png",
+      image: "/hydro.webp",
       alt: "Hydropower project",
       date: "Demo preview",
       title: "Building a more connected future",
@@ -136,7 +137,7 @@ const keySectors = [
   {
     title: "Education",
     detail: "Schools and learning",
-    image: "/key%20factor/edu.jpg",
+    image: "/key%20factor/edu.webp",
     href: "/businesses?group=education",
     icon: <><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2Z" /><path d="M12 6v14" /></>,
   },
@@ -150,7 +151,7 @@ const keySectors = [
   {
     title: "Construction",
     detail: "Building and infrastructure",
-    image: "/key%20factor/construction.jpg",
+    image: "/key%20factor/construction.webp",
     href: "/businesses?group=infrastructure",
     icon: <><path d="M3 21h18" /><path d="M5 21V10h6v11" /><path d="M11 4h10M14 4v6h4V4" /><path d="M8 13v.01M8 16v.01" /></>,
   },
@@ -167,7 +168,7 @@ const pillars = [
   {
     tab: "Innovation",
     title: "Ideas That Move Nepal Forward",
-    image: "/impact/innovation.png",
+    image: "/impact/innovation.webp",
     imageAlt: "Treatment plant with pumps and processing towers",
     paragraphs: [
       "Innovation at Sanjeevani Group means finding better ways to serve people. Our businesses keep looking for new approaches in patient care, medical training, classroom learning, agriculture and infrastructure.",
@@ -177,7 +178,7 @@ const pillars = [
   {
     tab: "Sustainability",
     title: "Responsible Growth",
-    image: "/impact/sustainablity.png",
+    image: "/impact/sustainablity.webp",
     imageAlt: "Aerial view of a Sanjeevani Group farm facility",
     paragraphs: [
       "Our growth is guided by a simple belief: businesses should leave the communities and environment around them better than they found them. Across healthcare, education, agriculture, construction and hydropower, we aim to create long-term value while caring for our people and our planet.",
@@ -187,7 +188,7 @@ const pillars = [
   {
     tab: "Our Impact",
     title: "Progress We Share",
-    image: "/impact/impact.jpg",
+    image: "/impact/impact.webp",
     imageAlt: "Smiling woman working in the hillside fields",
     paragraphs: [
       "Our impact is measured by the lives we touch: patients who receive care closer to home, students who gain the skills to shape their futures, farmers who grow with confidence and communities connected by stronger infrastructure.",
@@ -273,6 +274,16 @@ export default function HomePage() {
       setSlideIndex((current) => (current + 1) % slides.length);
     }, slideDuration);
     return () => window.clearInterval(interval);
+  }, [slideIndex]);
+
+  // Hero slides are CSS backgrounds, which only start downloading when shown.
+  // Fetch the next slide's picture (phone or desktop version, whichever this
+  // screen uses) in advance so it appears instantly instead of after a gap.
+  useEffect(() => {
+    const next = slides[(slideIndex + 1) % slides.length];
+    const phone = window.matchMedia("(max-width: 780px)").matches;
+    const preload = new window.Image();
+    preload.src = phone && next.mobileImage ? next.mobileImage : next.image;
   }, [slideIndex]);
 
   useEffect(() => {
@@ -463,6 +474,7 @@ export default function HomePage() {
             <SocialLinks className="mobile-nav-social-links" />
           </nav>
           <SocialLinks className="header-social-links" />
+          <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>
       </header>
@@ -486,6 +498,10 @@ export default function HomePage() {
       </nav>
 
       <main id="top" className="home-main">
+        {/* Fetch the first hero photo straight away: the phone version on
+            phones, the desktop version elsewhere (never both). */}
+        <link rel="preload" as="image" href={slides[0].mobileImage} media="(max-width: 780px)" fetchPriority="high" />
+        <link rel="preload" as="image" href={slides[0].image} media="(min-width: 781px)" fetchPriority="high" />
         <section id="home" className={`reference-hero home-hero hero-category-${slides[slideIndex].theme}`} aria-roledescription="carousel" aria-label="Sanjeevani Group business categories">
           <div
             key={slides[slideIndex].theme}
@@ -553,7 +569,7 @@ export default function HomePage() {
             <p className="leadership-chairman-statement story-chairman-statement" data-reveal>Rooted in Nepal and guided by a long-term view, C.A. Khuma Parsad Aryal has led Sanjeevani Group as it has grown into a family of {businesses.length} independent businesses working to transform lives across the nation.</p>
             <div className="leadership-chairman-panel story-chairman-panel" data-reveal>
               <div className="leadership-chairman-photo">
-                <Image src="/chairman.png" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" />
+                <Image src="/chairman.webp" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" />
               </div>
               <div className="leadership-chairman-copy">
                 <h2>C.A. Khuma Parsad Aryal</h2>

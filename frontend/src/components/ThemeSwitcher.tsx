@@ -38,10 +38,17 @@ export default function ThemeSwitcher() {
     window.localStorage.setItem("sanjeevani-theme", nextTheme);
   }
 
+  // One button in the site header: shows the mode you would switch to.
+  const next: Theme = theme === "dark" ? "light" : "dark";
   return (
-    <div className="theme-switcher" role="group" aria-label="Colour theme">
-      <button type="button" aria-label="Day mode" aria-pressed={theme === "light"} onClick={() => changeTheme("light")}><SunIcon /></button>
-      <button type="button" aria-label="Night mode" aria-pressed={theme === "dark"} onClick={() => changeTheme("dark")}><MoonIcon /></button>
-    </div>
+    <button
+      type="button"
+      className="header-theme-toggle"
+      aria-label={next === "dark" ? "Switch to night mode" : "Switch to day mode"}
+      title={next === "dark" ? "Night mode" : "Day mode"}
+      onClick={() => changeTheme(next)}
+    >
+      {next === "dark" ? <MoonIcon /> : <SunIcon />}
+    </button>
   );
 }

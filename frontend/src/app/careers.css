@@ -237,7 +237,9 @@
   .cr-toolbar { grid-template-columns: 1fr 1fr; }
   .cr-search { grid-column: 1 / -1; }
   .vc-form-grid { grid-template-columns: 1fr; }
-  .vc-form-intro { position: static; }
+  /* relative, not static: keeps the panel's decorative glow (::after,
+     right: -90px) clipped inside it instead of widening the page on phones. */
+  .vc-form-intro { position: relative; top: auto; }
   .vd-grid { grid-template-columns: 1fr; }
   .vd-card { position: static; }
 }
@@ -270,9 +272,9 @@
 .admin-applications { margin-top: var(--space-xl, 40px); }
 .admin-application-row { align-items: flex-start; }
 .admin-application-row .admin-business-actions { flex-wrap: wrap; justify-content: flex-end; }
-.admin-application-row .admin-business-actions a { min-height: 34px; padding: 0 11px; display: inline-flex; align-items: center; border: 1px solid var(--bx-accent); background: var(--bx-accent); color: var(--bx-on-accent); font-size: 10px; font-weight: 600; text-decoration: none; }
+.admin-application-row .admin-business-actions a { min-height: 34px; padding: 0 11px; display: inline-flex; align-items: center; border: 1px solid var(--bx-accent); background: var(--bx-accent); color: var(--bx-on-accent); font-size: 12px; font-weight: 600; text-decoration: none; }
 .admin-application-row .admin-business-actions a:hover { background: var(--bx-accent-deep); }
-.admin-application-details { margin: 12px 0 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 16px; font-size: 13px; }
+.admin-application-details { margin: 12px 0 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 6px 16px; font-size: 15px; }
 .admin-application-details > div { display: contents; }
 .admin-application-details dt { color: var(--bx-muted); }
 .admin-application-details dd { margin: 0; color: var(--bx-ink-2); overflow-wrap: anywhere; }

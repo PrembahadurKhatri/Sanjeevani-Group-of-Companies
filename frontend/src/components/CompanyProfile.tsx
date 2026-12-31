@@ -31,7 +31,7 @@ export default function CompanyProfile({ slug, businesses }: { slug: string; bus
   const profile = getCompanyProfile(business.name);
   const logo = getBusinessLogo(business.name);
   const websiteUrl = toWebsiteUrl(business.website);
-  const photo = profile?.photo || (group ? sectorImages[group.value] : "") || "/business/business.png";
+  const photo = profile?.photo || (group ? sectorImages[group.value] : "") || "/business/business.webp";
   const location = business.location || "Nepal";
   const established = profile?.established;
   const email = profile?.email || groupEmail;
@@ -87,7 +87,7 @@ export default function CompanyProfile({ slug, businesses }: { slug: string; bus
                 panel, portrait rising out of its top edge, emblem watermark. */}
             <article className="cx-leader">
               <div className="cx-leader-photo">
-                <Image src="/chairman.png" alt="C.A. Khuma Parsad Aryal" fill sizes="(max-width: 780px) 70vw, 300px" />
+                <Image src="/chairman.webp" alt="C.A. Khuma Parsad Aryal" fill sizes="(max-width: 780px) 70vw, 300px" />
               </div>
               <div className="cx-leader-copy">
                 <h3>C.A. Khuma Parsad Aryal</h3>
@@ -101,7 +101,7 @@ export default function CompanyProfile({ slug, businesses }: { slug: string; bus
               <div className="cx-leader-photo">
                 {/* PLACEHOLDER: the chairman's portrait stands in until
                     managingDirectorPhoto is set in data/companyProfiles.ts. */}
-                <Image src={profile?.managingDirectorPhoto || "/chairman.png"} alt={profile?.managingDirector || "Managing director"} fill sizes="(max-width: 780px) 70vw, 300px" />
+                <Image src={profile?.managingDirectorPhoto || "/chairman.webp"} alt={profile?.managingDirector || "Managing director"} fill sizes="(max-width: 780px) 70vw, 300px" />
               </div>
               <div className="cx-leader-copy">
                 <h3>{profile?.managingDirector || "To be announced"}</h3>
@@ -133,7 +133,7 @@ export default function CompanyProfile({ slug, businesses }: { slug: string; bus
             <ul className="cx-related-list">
               {related.map((item) => {
                 const itemGroup = businessGroups.find((entry) => entry.matches(item));
-                const itemPhoto = getCompanyProfile(item.name)?.photo || (itemGroup ? sectorImages[itemGroup.value] : "/business/business.png");
+                const itemPhoto = getCompanyProfile(item.name)?.photo || (itemGroup ? sectorImages[itemGroup.value] : "/business/business.webp");
                 return (
                   <li key={item._id}>
                     <Link className="cx-related-card" href={`/businesses/${getCompanySlug(item.name)}`}>

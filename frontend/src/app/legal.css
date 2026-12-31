@@ -10,7 +10,7 @@
 .lg-hero { position: relative; padding-block: var(--space-3xl) calc(var(--space-2xl) + 10vw); isolation: isolate; overflow: clip; border-bottom: 1px solid var(--bx-rule); background: var(--bx-paper-2); }
 /* The bg.png skyline along the bottom of the header, on its own layer so dark
    mode can re-tone the drawing without touching the text above it. */
-.lg-hero::before { position: absolute; z-index: -1; inset: 0; background: url("/bg.png") center bottom / 100% auto no-repeat; content: ""; pointer-events: none; }
+.lg-hero::before { position: absolute; z-index: -1; inset: 0; background: url("/bg.webp") center bottom / 100% auto no-repeat; content: ""; pointer-events: none; }
 :root[data-theme="dark"] .lg-hero::before { filter: invert(1) hue-rotate(180deg) brightness(2.4) contrast(1.4) saturate(1.3); opacity: 0.9; }
 .lg-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gap-columns); }
 .lg-hero h1 { max-width: 14ch; text-wrap: balance; color: var(--bx-ink-2); font-size: var(--text-display); font-weight: 600; line-height: 1.04; }

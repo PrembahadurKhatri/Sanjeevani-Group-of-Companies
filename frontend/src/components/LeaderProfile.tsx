@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import GroupEmblem from "@/components/GroupEmblem";
 import type { ReactNode } from "react";
-import { allLeaders, getLeader, getLeaderProfile, leaderHref } from "@/data/leaders";
+import { allLeaders, getLeader, getLeaderProfile, leaderHref, leaderInitials } from "@/data/leaders";
 
 // A leader's profile page: /leadership/<slug>. Portrait hero, their message,
 // and a short CV. Anything not yet written shows as an "[Add …]" placeholder
@@ -42,7 +42,11 @@ export default function LeaderProfile({ slug, socials }: { slug: string; socials
           <div className="ld-portrait">
             <span className="ld-portrait-outline" aria-hidden="true" />
             <div className="ld-portrait-frame">
-              <Image src={leader.photo} alt={`Portrait of ${leader.name}`} fill priority sizes="(max-width: 960px) 80vw, 460px" />
+              {leader.photo ? (
+                <Image src={leader.photo} alt={`Portrait of ${leader.name}`} fill priority sizes="(max-width: 960px) 80vw, 460px" />
+              ) : (
+                <span className="leader-initials" aria-hidden="true">{leaderInitials(leader.name)}</span>
+              )}
             </div>
             <div className="ld-portrait-caption">
               <strong>{leader.name}</strong>
@@ -113,7 +117,7 @@ export default function LeaderProfile({ slug, socials }: { slug: string; socials
             {others.map((item) => (
               <li key={item.slug}>
                 <Link className="ld-more-card" href={leaderHref(item)}>
-                  <span className="ld-more-photo"><Image src={item.photo} alt="" fill sizes="(max-width: 780px) 90vw, 360px" /></span>
+                  <span className="ld-more-photo">{item.photo ? <Image src={item.photo} alt="" fill sizes="(max-width: 780px) 90vw, 360px" /> : <span className="leader-initials" aria-hidden="true">{leaderInitials(item.name)}</span>}</span>
                   <strong>{item.name}</strong>
                   <span>{item.role}</span>
                 </Link>

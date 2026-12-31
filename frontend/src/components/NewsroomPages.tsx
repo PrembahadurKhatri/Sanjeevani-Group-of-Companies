@@ -36,20 +36,23 @@ export function NoticeCards({ notices, start = 0 }: { notices: CompanyNotice[]; 
                 {notice.date}
               </time>
             </div>
-            <h3>{notice.href ? <Link className="newsroom-card-title-link" href={notice.href}>{notice.title}</Link> : notice.title}</h3>
+            <h3>{notice.href ? <Link className="newsroom-card-title-link" href={notice.href} {...ext(notice.href)}>{notice.title}</Link> : notice.title}</h3>
             <div className="newsroom-notice-company">
               <span className="newsroom-notice-logo">
                 {logo ? <Image src={logo} alt="" fill sizes="44px" /> : notice.company.split(/\s+/).map((word) => word[0]).slice(0, 2).join("").toUpperCase()}
               </span>
               <span>{notice.company}</span>
             </div>
-            {notice.href && <Link className="newsroom-notice-link" href={notice.href}>View notice <span aria-hidden="true">→</span></Link>}
+            {notice.href && <Link className="newsroom-notice-link" href={notice.href} {...ext(notice.href)}>{/^https?:/.test(notice.href) ? <>View on official website <span aria-hidden="true">↗</span></> : <>View notice <span aria-hidden="true">→</span></>}</Link>}
           </li>
         );
       })}
     </ul>
   );
 }
+
+// Links to a company's own website open in a new tab.
+const ext = (href: string) => (/^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 // "Read full story" for press releases; "Read more" for news and events.
 const readLabel = (href: string) => (href.startsWith("/newsroom/press-releases/") ? "Read full story" : href.startsWith("/newsroom/notices/") ? "View notice" : "Read more");
@@ -79,12 +82,12 @@ export function NewsroomCards({ stories }: { stories: Story[] }) {
           </div>
           <div className="newsroom-card-body">
             <time>{story.date}</time>
-            <h3>{story.href ? <Link className="newsroom-card-title-link" href={story.href}>{story.title}</Link> : story.title}</h3>
+            <h3>{story.href ? <Link className="newsroom-card-title-link" href={story.href} {...ext(story.href)}>{story.title}</Link> : story.title}</h3>
             <p>{story.summary}</p>
             {(story.href || story.link || story.location) && (
               <div className="newsroom-card-foot">
                 {story.href ? (
-                  <Link className="newsroom-card-link" href={story.href}>{readLabel(story.href)} <span aria-hidden="true">→</span></Link>
+                  <Link className="newsroom-card-link" href={story.href} {...ext(story.href)}>{/^https?:/.test(story.href) ? <>Read on official website <span aria-hidden="true">↗</span></> : <>{readLabel(story.href)} <span aria-hidden="true">→</span></>}</Link>
                 ) : story.link ? (
                   <a className="newsroom-card-link" href={story.link} target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">↗</span></a>
                 ) : null}

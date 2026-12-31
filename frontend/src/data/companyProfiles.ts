@@ -23,24 +23,24 @@ export type CompanyProfile = {
 };
 
 export const companyProfiles: Record<string, CompanyProfile> = {
-  "Sanjeevani Hospital, Pokhara": { established: "2008", photo: "/companyprofile/sanjeevani%20hospital.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Sanjeevani Hospital, Pokhara": { established: "2008", photo: "/companylogo/sanjeevani%20hospital%20pokhara.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
   "Sanjeevani Hospital, Nepalgunj": { established: "2010", photo: "/companyprofile/sanjeevani%20hospital.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Nepalgunj Medical College": { established: "2005", photo: "/companyprofile/nepalgunj%20medical%20college.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Universal Medical College": { established: "2011", photo: "/companyprofile/universal%20coolege%20of%20medical%20science.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Nepalgunj Medical College": { established: "1996", photo: "/companyprofile/nepalgunj%20medical%20college.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "+977 81 540404", address: "Das Bigha, Kohalpur-11, Banke, Nepal" },
+  "Universal Medical College": { established: "1998", photo: "/companyprofile/universal%20coolege%20of%20medical%20science.webp", managingDirector: "Khuma Parsad Aryal", managingDirectorPhoto: "", email: "info@ucms.edu.np", phone: "+977 71 506138", address: "Ranigaon, Bhairahawa, Nepal" },
   "Gandaki Medical College": { established: "2007", photo: "/companyprofile/gandaki%20medical%20college.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Sanjeevani Institute of Advance Science and Teaching Hospital": { established: "2015", photo: "/hospital.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Suppliers": { established: "2012", photo: "/impact/innovation.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Construction": { established: "2013", photo: "/companyprofile/khilung%20kalika%20construcction.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Sanjeevani Developers": { established: "2016", photo: "/construction.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Everest Education Foundation": { established: "2004", photo: "/key%20factor/edu.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Laughing Budha Hydro Power": { established: "2017", photo: "/companyprofile/laughing%20buddha%20.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Om Agro": { established: "2014", photo: "/key%20factor/agri.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Janakpur Agro": { established: "2018", photo: "/agro.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Agro": { established: "2015", photo: "/companyprofile/khilung%20kalika%20agro.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Feeders": { established: "2019", photo: "/impact/sustainablity.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Foods": { established: "2020", photo: "/impact/impact.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Khilung Kalika Marketing": { established: "2021", photo: "/aboutus/hero.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
-  "Mount Everest School": { established: "2002", photo: "/companyprofile/mount%20everest%20school.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Sanjeevani Institute of Advance Science and Teaching Hospital": { established: "2015", photo: "/hospital.jpg", managingDirector: "", managingDirectorPhoto: "", email: "info@siasth.com.np", phone: "+977-82-591101", address: "Bhanupur, Bargduwa, Ghorahi-3, Dang, Nepal" },
+  "Khilung Kalika Suppliers": { established: "2012", photo: "/impact/innovation.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Khilung Kalika Construction": { established: "2013", photo: "/companyprofile/khilung%20kalika%20construcction.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Sanjeevani Developers": { established: "2016", photo: "/construction.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Everest Education Foundation": { established: "2004", photo: "/key%20factor/edu.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Laughing Budha Hydro Power": { established: "2017", photo: "/companyprofile/laughing%20buddha%20.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Om Agro": { established: "2014", photo: "/key%20factor/agri.jpg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "+977-01-5917126", address: "" },
+  "Janakpur Agro": { established: "2018", photo: "/agro.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "+977-01-5917126", address: "" },
+  "Khilung Kalika Agro": { established: "2015", photo: "/companyprofile/khilung%20kalika%20agro.webp", managingDirector: "", managingDirectorPhoto: "", email: "info@kkagrogroup.com", phone: "+977-01-5917126", address: "Bheerkot-7, Syangja, Nepal" },
+  "Khilung Kalika Feeders": { established: "2019", photo: "/impact/sustainablity.webp", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "", address: "" },
+  "Khilung Kalika Foods": { established: "2020", photo: "/companylogo/khilung%20kalika%20foods%20pvt%20ltd.png", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "+977-01-5917126", address: "" },
+  "Khilung Kalika Marketing": { established: "2021", photo: "/companylogo/khilung%20kalika%20marketing.jpeg", managingDirector: "", managingDirectorPhoto: "", email: "", phone: "+977-01-5917126", address: "" },
+  "Mount Everest School": { established: "2002", photo: "/companyprofile/mount%20everest%20school.webp", managingDirector: "", managingDirectorPhoto: "", email: "mteverestpreschool@gmail.com", phone: "061-565010 / 565012", address: "Taal Chowk, Pokhara Metropolitan City-27, Kaski, Nepal" },
 };
 
 export function getCompanyProfile(name: string): CompanyProfile | undefined {
@@ -75,9 +75,9 @@ export function getCompanySlug(name: string): string {
 // pages' fallback when a company has no photo of its own yet.
 export const sectorImages: Record<string, string> = {
   healthcare: "/hospital.jpg",
-  "medical-colleges": "/medical%20college.jpg",
-  education: "/education.jpg",
-  agriculture: "/agro.png",
-  infrastructure: "/hydro.png",
-  "business-services": "/construction.jpg",
+  "medical-colleges": "/medical%20college.webp",
+  education: "/education.webp",
+  agriculture: "/agro.webp",
+  infrastructure: "/hydro.webp",
+  "business-services": "/construction.webp",
 };

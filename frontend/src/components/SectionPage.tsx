@@ -15,7 +15,7 @@ import NewsroomGallery from "@/components/NewsroomGallery";
 import CareerVacancies from "@/components/CareerVacancies";
 import VacancyDetail from "@/components/VacancyDetail";
 import { careerAreas, getAreaVacancies, type Vacancy } from "@/data/careers";
-import { chairmanSocials, leaderHref, leadershipBoard, leadershipTeam, type LeaderSocials } from "@/data/leaders";
+import { chairmanSocials, leaderHref, leaderInitials, leadershipBoard, leadershipTeam, type LeaderSocials } from "@/data/leaders";
 import LegalDocument from "@/components/LegalDocument";
 import BusinessNavMenu from "@/components/BusinessNavMenu";
 import AboutNavMenu from "@/components/AboutNavMenu";
@@ -30,6 +30,7 @@ import type { ArticleData, NewsroomData } from "@/server/public/newsroom";
 import type { CommunityData } from "@/server/public/community";
 import { getYouTubeId } from "@/data/newsroom";
 import SocialLinks from "@/components/SocialLinks";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
 import { faqs } from "@/data/faqs";
 
@@ -44,13 +45,13 @@ const navigation = [
 ];
 
 const mobilePageHeroImages: Record<string, string> = {
-  "about-us": "/mobilehero/aboutus.png",
-  "our-story": "/mobilehero/aboutus.png",
-  businesses: "/herosection/bus.png",
-  community: "/mobilehero/community.png",
-  "mission-vision-values": "/mobilehero/missionhero.png",
-  newsroom: "/mobilehero/newss.png",
-  gallery: "/news/gallerymobile.png",
+  "about-us": "/mobilehero/aboutus.webp",
+  "our-story": "/mobilehero/aboutus.webp",
+  businesses: "/herosection/bus.webp",
+  community: "/mobilehero/community.webp",
+  "mission-vision-values": "/mobilehero/missionhero.webp",
+  newsroom: "/mobilehero/newss.webp",
+  gallery: "/news/gallerymobile.webp",
 };
 
 
@@ -59,15 +60,15 @@ const mobilePageHeroImages: Record<string, string> = {
 const communityFoundations: { name: string; logo?: string; photo: string; tagline?: string; description: string; website: string }[] = [
   {
     name: "Khuma Aryal Foundation",
-    logo: "/khuma.png",
-    photo: "/aama.jpg",
+    logo: "/khuma.webp",
+    photo: "/key%20factor/edu.webp",
     description: "Guiding young lives through education, health, sports and employment. We work to prevent the problems faced by young people by offering good counselling, real opportunity and steady community support across Nepal.",
-    website: "",
+    website: "https://khumaaryalfoundation.org.np",
   },
   {
     name: "Sanjeevani Developers",
     logo: "/companylogo/sanjevani debelopers.jpg",
-    photo: "/construction.jpg",
+    photo: "/construction.webp",
     tagline: "Think Green. Think Life.",
     description: "With over 30 years of experience, Sanjeevani Group is a trusted name in real estate, committed to quality, innovation and sustainable development. With 45+ completed and ongoing projects and over 2,000 happy families, we create modern living spaces that harmonize with nature. Guided by integrity and customer satisfaction, we build not just properties, but thriving communities and lasting legacies.",
     website: "",
@@ -77,14 +78,14 @@ const communityFoundations: { name: string; logo?: string; photo: string; taglin
 // TODO: replace these placeholder photos with real community programme photos.
 const communityGallery: ({ type: "photo"; src: string; alt: string } | { type: "text"; text: string })[] = [
   { type: "photo", src: "/hospital.jpg", alt: "Sanjeevani hospital serving the community" },
-  { type: "photo", src: "/aama.jpg", alt: "Community members with Sanjeevani Group" },
-  { type: "photo", src: "/education.jpg", alt: "Students learning at a Sanjeevani school" },
-  { type: "photo", src: "/medical%20college.jpg", alt: "Sanjeevani medical college campus" },
+  { type: "photo", src: "/impact/impact.webp", alt: "Community members with Sanjeevani Group" },
+  { type: "photo", src: "/education.webp", alt: "Students learning at a Sanjeevani school" },
+  { type: "photo", src: "/medical%20college.webp", alt: "Sanjeevani medical college campus" },
   { type: "text", text: "Sanjeevani Group's businesses are part of the communities around them. Through healthcare, education and agriculture, our companies work to bring quality services closer to people across Nepal." },
-  { type: "photo", src: "/agro.png", alt: "Sanjeevani agriculture project" },
-  { type: "photo", src: "/construction.jpg", alt: "Sanjeevani construction project" },
-  { type: "photo", src: "/hydro.png", alt: "Sanjeevani hydropower project" },
-  { type: "photo", src: "/impact/impact.jpg", alt: "Sanjeevani Group in the community" },
+  { type: "photo", src: "/agro.webp", alt: "Sanjeevani agriculture project" },
+  { type: "photo", src: "/construction.webp", alt: "Sanjeevani construction project" },
+  { type: "photo", src: "/hydro.webp", alt: "Sanjeevani hydropower project" },
+  { type: "photo", src: "/impact/impact.webp", alt: "Sanjeevani Group in the community" },
 ];
 
 // TODO: replace every "[Add …]" placeholder with the Chairman's verified biography.
@@ -659,6 +660,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
             <SocialLinks className="mobile-nav-social-links" />
           </nav>
           <SocialLinks className="header-social-links" />
+          <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>
       </header>
@@ -688,6 +690,10 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
         <section className={`section-page-hero${["about-us", "our-story", "mission-vision-values", "leadership", "team", "businesses", "newsroom", "reviews", "gallery", "community", "contact"].includes(section) ? " section-page-hero-clean" : ""}${section === "contact" ? " contact-page-hero" : ""}${section === "careers" ? " career-page-hero" : ""}${section === "businesses" ? " businesses-page-hero" : ""}${photoHero ? " mission-page-hero" : ""}${storyLayout ? " story-page-hero" : ""}${storyLayout ? " about-page-hero" : ""}${section === "about-us" ? " about-us-hero" : ""}${leadershipLayout ? " leadership-page-hero" : ""}${section === "leadership" ? " leadership-team-hero" : ""}${section === "mission-vision-values" ? " mvv-page-hero" : ""}${section === "community" ? " community-page-hero" : ""}${section === "newsroom" || section === "gallery" ? " newsroom-page-hero" : ""}${section === "gallery" ? " gallery-page-hero" : ""}${mobilePageHeroImage ? " has-mobile-page-hero" : ""}`}>
           <div className="hero-grid" aria-hidden="true" />
           <div className="section-page-orbit" aria-hidden="true" />
+          {mobilePageHeroImage && (
+            // Start fetching the phone banner right away (phones only).
+            <link rel="preload" as="image" href={mobilePageHeroImage} media="(max-width: 780px)" fetchPriority="high" />
+          )}
           {mobilePageHeroImage && (
             <div
               className="mobile-page-hero-image"
@@ -983,7 +989,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
 
                 <div className="leadership-chairman-panel chairman-story-panel leadership-reveal">
                   <div className="leadership-chairman-photo">
-                    <Image src="/chairman.png" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" priority />
+                    <Image src="/chairman.webp" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" priority />
                   </div>
                   <div className="leadership-chairman-copy">
                     <h2>C.A. Khuma Parsad Aryal</h2>
@@ -1000,7 +1006,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
 
                 <div className="chairman-story-split">
                   <div className="chairman-story-split-photo leadership-reveal">
-                    <Image src="/khumaa.jpeg" alt="C.A. Khuma Parsad Aryal" fill sizes="(max-width: 900px) 100vw, 48vw" />
+                    <Image src="/khumaa.webp" alt="C.A. Khuma Parsad Aryal" fill sizes="(max-width: 900px) 100vw, 48vw" />
                   </div>
                   <div className="chairman-story-split-copy leadership-reveal">
                     <p className="chairman-story-highlight">{chairmanStory.visionHighlight}</p>
@@ -1064,7 +1070,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
                 <p className="leadership-chairman-statement leadership-reveal">Rooted in Nepal and guided by a long-term view, C.A. Khuma Parsad Aryal has led Sanjeevani Group as it has grown into a family of {businesses.length} independent businesses working to transform lives across the nation.</p>
                 <div className="leadership-chairman-panel leadership-reveal">
                   <div className="leadership-chairman-photo">
-                    <Image src="/chairman.png" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" />
+                    <Image src="/chairman.webp" alt="Portrait of C.A. Khuma Parsad Aryal, Chairman of Sanjeevani Group" fill sizes="(max-width: 780px) 90vw, 40vw" />
                   </div>
                   <div className="leadership-chairman-copy">
                     <h2>C.A. Khuma Parsad Aryal</h2>
@@ -1088,7 +1094,11 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
                     {group.map((leader, index) => (
                       <article className="leadership-card leadership-reveal" key={`${leader.name}-${index}`} style={{ "--i": index } as CSSProperties} onMouseMove={tiltCard} onMouseLeave={resetTilt}>
                         <div className="leadership-photo">
-                          <Image src={leader.photo} alt={`Portrait of ${leader.name}`} fill sizes="(max-width: 780px) 100vw, 33vw" />
+                          {leader.photo ? (
+                            <Image src={leader.photo} alt={`Portrait of ${leader.name}`} fill sizes="(max-width: 780px) 100vw, 33vw" />
+                          ) : (
+                            <span className="leader-initials" aria-hidden="true">{leaderInitials(leader.name)}</span>
+                          )}
                         </div>
                         <div className="leadership-info">
                           <h3><Link className="leadership-card-link" href={leaderHref(leader)}>{leader.name}</Link></h3>
@@ -1242,7 +1252,7 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
                         <ul className="bx-companies">
                           {entry.items.map((business) => {
                             const profile = getCompanyProfile(business.name);
-                            const photo = profile?.photo || sectorImages[entry.key] || "/business/business.png";
+                            const photo = profile?.photo || sectorImages[entry.key] || "/business/business.webp";
                             return (
                               <li key={business._id}>
                                 <Link className="bx-company" href={`/businesses/${getCompanySlug(business.name)}`}>

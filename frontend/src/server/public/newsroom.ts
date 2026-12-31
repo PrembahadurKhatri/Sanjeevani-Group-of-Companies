@@ -36,7 +36,7 @@ export const storySlug = (title: string) =>
 const withPages = (kind: NewsKind, stories: NewsroomStory[]): Story[] => stories.map((s) => ({ ...s, href: `/newsroom/${kind}/${storySlug(s.title)}` }));
 
 // Notices as cards for the Notices page (they have no photo of their own).
-const NOTICE_IMAGE = "/news/news.png";
+const NOTICE_IMAGE = "/news/news.webp";
 const noticeStories = (notices: (CompanyNotice & { href?: string; image?: string; summary?: string })[]): Story[] =>
   notices.map((n) => ({ image: n.image ?? NOTICE_IMAGE, alt: n.title, date: n.date, title: n.title, summary: n.summary ?? n.company, href: n.href ?? `/newsroom/notices/${storySlug(n.title)}` }));
 
@@ -65,6 +65,8 @@ const EMPTY: NewsroomData = {
 };
 
 const image = { select: { url: true, altText: true } } as const;
+// A notice or story that came from a company's own website links straight there.
+const officialUrl = (text?: string | null) => text?.match(/https:\/\/[^\s)]+/)?.[0];
 const pathFor = (type: string) => (type === "PRESS_RELEASE" ? "press-releases" : "news");
 
 async function fromDatabase(): Promise<NewsroomData> {
@@ -83,23 +85,23 @@ async function fromDatabase(): Promise<NewsroomData> {
   ]);
 
   const story = (a: (typeof articles)[number]): Story => ({
-    image: a.coverImage?.url ?? "/business/business.png",
+    image: a.coverImage?.url ?? "/business/business.webp",
     alt: a.coverImage?.altText ?? a.title,
     date: formatKathmandu(a.publishedAt ?? a.createdAt),
     title: a.title,
     summary: a.excerpt ?? "",
-    href: `/newsroom/${pathFor(a.type)}/${a.slug}`,
+    href: (a.linkUrl && /^https:\/\//.test(a.linkUrl) ? a.linkUrl : undefined) ?? `/newsroom/${pathFor(a.type)}/${a.slug}`,
   });
 
   return {
     noticeStories: noticeStories(notices.map((n) => ({
       company: n.company?.name ?? "Sanjeevani Group", date: formatKathmandu(n.noticeDate), title: n.title,
-      href: `/newsroom/notices/${n.id}`, image: n.attachment?.url, summary: `${n.company?.name ?? "Sanjeevani Group"}${n.body ? `: ${n.body.slice(0, 140)}` : ""}`,
+      href: officialUrl(n.body) ?? `/newsroom/notices/${n.id}`, image: n.attachment?.url, summary: `${n.company?.name ?? "Sanjeevani Group"}${n.body ? `: ${n.body.slice(0, 140)}` : ""}`,
     }))),
     pressReleases: articles.filter((a) => a.type === "PRESS_RELEASE").map(story),
     news: articles.filter((a) => a.type !== "PRESS_RELEASE").map(story),
     events: events.map((e) => ({
-      image: e.coverImage?.url ?? "/education.jpg",
+      image: e.coverImage?.url ?? "/education.webp",
       alt: e.coverImage?.altText ?? e.title,
       date: formatKathmandu(e.startsAt),
       location: e.venue ?? undefined,
@@ -107,7 +109,7 @@ async function fromDatabase(): Promise<NewsroomData> {
       summary: e.summary ?? "",
       href: `/newsroom/events/${e.slug}`,
     })),
-    notices: notices.map((n) => ({ company: n.company?.name ?? "Sanjeevani Group", date: formatKathmandu(n.noticeDate), title: n.title, href: `/newsroom/notices/${n.id}` })),
+    notices: notices.map((n) => ({ company: n.company?.name ?? "Sanjeevani Group", date: formatKathmandu(n.noticeDate), title: n.title, href: officialUrl(n.body) ?? `/newsroom/notices/${n.id}` })),
     youtube: videos.filter((v) => v.placement === "NEWSROOM_YOUTUBE" && v.url).map((v) => ({ url: v.url!, title: v.title, thumbnail: v.thumbnail?.url })),
     photos: galleries.flatMap((g) => g.items.map((i) => ({ src: i.media.url, alt: i.altText, caption: i.caption }))),
     albums: galleries.filter((g) => g.items.length > 0).map((g) => ({

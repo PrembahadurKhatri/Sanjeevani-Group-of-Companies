@@ -21,16 +21,19 @@ export const chairmanSocials = placeholderSocials;
 export type Leader = { slug: string; name: string; role: string; photo: string; socials: LeaderSocials };
 
 export const leadershipBoard: Leader[] = [
-  { slug: "chairman", name: "C.A. Khuma Parsad Aryal", role: "Chairman", photo: "/khumaa.jpeg", socials: chairmanSocials },
-  { slug: "leader-2", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
-  { slug: "leader-3", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
+  { slug: "chairman", name: "C.A. Khuma Parsad Aryal", role: "Chairman", photo: "/khumaa.webp", socials: chairmanSocials },
+  { slug: "santosh-kumar-khanal", name: "Santosh Kumar Khanal", role: "Director", photo: "/santosh-kumar-khanal.jpg", socials: placeholderSocials },
+  { slug: "bhesh-raj-aryal", name: "Bhesh Raj Aryal", role: "Director", photo: "", socials: placeholderSocials },
 ];
+// photo "" shows the person's initials until a real photo is added.
 export const leadershipTeam: Leader[] = [
-  { slug: "leader-4", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
-  { slug: "leader-5", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
-  { slug: "leader-6", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
-  { slug: "leader-7", name: "Leader Name", role: "Designation", photo: "/khumaa.jpeg", socials: placeholderSocials },
+  { slug: "raju-basnet-chhetri", name: "Raju Basnet Chhetri", role: "Director", photo: "", socials: placeholderSocials },
+  { slug: "sudhan-regmi", name: "Sudhan Regmi", role: "Director", photo: "", socials: placeholderSocials },
 ];
+
+export function leaderInitials(name: string): string {
+  return name.split(/\s+/).filter(Boolean).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+}
 export const allLeaders: Leader[] = [...leadershipBoard, ...leadershipTeam];
 
 // Where a leader's card links: the chairman to his existing page, everyone

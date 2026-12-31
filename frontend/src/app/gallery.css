@@ -12,7 +12,7 @@
 .nr-tabs button:hover { color: var(--header-ink); }
 .nr-tabs button[aria-selected="true"] { background: linear-gradient(135deg, var(--bx-accent-2), var(--bx-accent)); color: var(--bx-on-accent); box-shadow: 0 8px 18px -12px var(--bx-shade); }
 .nr-tabs button:focus-visible { outline: 2px solid var(--bx-focus); outline-offset: 2px; }
-.nr-tabs .num { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--header-ink); font-size: 12px; text-align: center; }
+.nr-tabs .num { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--header-ink); font-size: 14px; text-align: center; }
 .nr-tabs button[aria-selected="true"] .num { background: var(--bx-on-accent); color: var(--bx-accent); }
 
 /* Photos: a 3-column grid; every fifth photo spans two columns for rhythm. */
@@ -40,7 +40,7 @@
 .nr-viewer-figure { width: min(1200px, calc(100% - 160px)); height: calc(100dvh - 120px); margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
 .nr-viewer-image { position: relative; }
 .nr-viewer-image img { object-fit: contain; }
-.nr-viewer figcaption { display: flex; justify-content: space-between; gap: 16px; color: var(--bx-on-accent-2); font-size: 15px; }
+.nr-viewer figcaption { display: flex; justify-content: space-between; gap: 16px; color: var(--bx-on-accent-2); font-size: 16px; }
 .nr-viewer-close, .nr-viewer-nav { width: 48px; height: 48px; position: absolute; display: grid; place-items: center; border: 1px solid color-mix(in oklab, var(--bx-on-accent) 30%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--bx-shade) 60%, transparent); color: var(--bx-on-accent); cursor: pointer; transition: background-color .2s; }
 .nr-viewer-close:hover, .nr-viewer-nav:hover { background: var(--bx-accent); }
 .nr-viewer-close:focus-visible, .nr-viewer-nav:focus-visible { outline: 2px solid var(--bx-on-accent); outline-offset: 2px; }
@@ -86,12 +86,12 @@
 .nr-album-count { position: absolute; z-index: 1; top: 14px; right: 14px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #0b1b10b3; color: #fff; font: 600 12px/1 var(--font-body); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .nr-album-count svg { width: 15px; height: 15px; fill: none; stroke: #c4e58a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nr-album-body { padding: 20px 22px 22px; display: grid; gap: 10px; }
-.nr-album-body time { color: var(--brass); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.nr-album-body time { color: var(--brass); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .nr-album-body strong { color: var(--header-ink); font: 600 20px/1.3 var(--font-display); }
 .nr-album-strip { margin-top: 4px; display: flex; gap: 8px; }
 .nr-album-strip > span { width: 56px; height: 42px; position: relative; overflow: hidden; border-radius: 10px; background: var(--bg-soft); }
 .nr-album-strip img { object-fit: cover; }
-.nr-album-strip .nr-album-more { display: grid; place-items: center; background: color-mix(in srgb, #8cc63f 18%, var(--card)); color: #2f5c1a; font-size: 13px; font-weight: 700; }
+.nr-album-strip .nr-album-more { display: grid; place-items: center; background: color-mix(in srgb, #8cc63f 18%, var(--card)); color: #2f5c1a; font-size: 15px; font-weight: 700; }
 .nr-album-cta { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; color: var(--brass); font: 600 14px/1 var(--font-display); transition: gap .35s ease; }
 .nr-album:hover .nr-album-cta { gap: 12px; }
 :root[data-theme="dark"] .nr-album-strip .nr-album-more { color: #c4e58a; }
@@ -103,9 +103,9 @@
 @keyframes nr-album-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
 .nr-album-sheet { padding: clamp(20px, 3vw, 36px); }
 .nr-album-head { position: sticky; z-index: 2; top: calc(-1 * clamp(20px, 3vw, 36px)); margin: calc(-1 * clamp(20px, 3vw, 36px)) calc(-1 * clamp(20px, 3vw, 36px)) 24px; padding: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
-.nr-album-head time { color: var(--brass); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.nr-album-head time { color: var(--brass); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .nr-album-head h3 { margin: 6px 0 4px; color: var(--header-ink); font: 600 clamp(22px, 2.4vw, 30px)/1.2 var(--font-display); }
-.nr-album-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.nr-album-head p { margin: 0; color: var(--muted); font-size: 15px; }
 .nr-album-close { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--header-ink); cursor: pointer; transition: background .25s, color .25s; }
 .nr-album-close:hover { background: #3a7020; color: #fff; }
 .nr-album-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -151,9 +151,9 @@
 .nr-album-strip { margin: 0; display: flex; gap: 0; }
 .nr-album-strip > span { width: 40px; height: 40px; margin-left: -10px; border: 2px solid var(--card); border-radius: 50%; box-shadow: 0 4px 10px -6px #0b1b1080; }
 .nr-album-strip > span:first-child { margin-left: 0; }
-.nr-album-strip .nr-album-more { font-size: 12px; }
+.nr-album-strip .nr-album-more { font-size: 14px; }
 .nr-album-cta { margin: 0 0 0 auto; gap: 10px; white-space: nowrap; }
-.nr-album-cta > span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, #8cc63f 16%, var(--card)); color: #2f5c1a; font-size: 15px; transition: background .35s, color .35s, transform .35s; }
+.nr-album-cta > span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, #8cc63f 16%, var(--card)); color: #2f5c1a; font-size: 16px; transition: background .35s, color .35s, transform .35s; }
 .nr-album:hover .nr-album-cta { gap: 10px; }
 .nr-album:hover .nr-album-cta > span { background: #3a7020; color: #fff; transform: translateX(3px); }
 :root[data-theme="dark"] .nr-album-cta > span { color: #c4e58a; }

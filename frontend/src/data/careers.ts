@@ -31,21 +31,21 @@ export const careerAreas: CareerArea[] = [
   },
   {
     slug: "school-education",
-    image: "/key%20factor/edu.jpg",
+    image: "/key%20factor/edu.webp",
     title: "School education",
     type: "Education",
     companyNames: ["Everest Education Foundation", "Mount Everest School"],
   },
   {
     slug: "agriculture-and-food",
-    image: "/impact/impact.jpg",
+    image: "/impact/impact.webp",
     title: "Agriculture & food",
     type: "Agriculture",
     companyNames: ["Om Agro", "Janakpur Agro", "Khilung Kalika Agro", "Khilung Kalika Feeders", "Khilung Kalika Foods"],
   },
   {
     slug: "construction-and-supply",
-    image: "/key%20factor/construction.jpg",
+    image: "/key%20factor/construction.webp",
     title: "Construction & supply",
     type: "Infrastructure",
     companyNames: ["Khilung Kalika Construction", "Khilung Kalika Suppliers"],
@@ -59,7 +59,7 @@ export const careerAreas: CareerArea[] = [
   },
   {
     slug: "development-and-marketing",
-    image: "/business/business.png",
+    image: "/business/business.webp",
     title: "Development & marketing",
     type: "Business operations",
     companyNames: ["Sanjeevani Developers", "Khilung Kalika Marketing"],

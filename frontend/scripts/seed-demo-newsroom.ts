@@ -89,10 +89,10 @@ async function youtube(title: string, url: string, thumbnail: string, sortOrder:
 async function main() {
   await article("PRESS_RELEASE", "DEMO: Sample press release, new outpatient wing", NOTE, "/hospital.jpg", new Date("2026-10-15"));
   await article("PRESS_RELEASE", "DEMO: Sample press release, scholarship programme", NOTE, "/education.jpg", new Date("2026-10-01"));
-  await article("NEWS", "DEMO: Sample news, community health camp", NOTE, "/aama.jpg", new Date("2026-10-20"));
+  await article("NEWS", "DEMO: Sample news, community health camp", NOTE, "/impact/impact.jpg", new Date("2026-10-20"));
   await article("NEWS", "DEMO: Sample news, solar panels installed", NOTE, "/hydro.png", new Date("2026-10-08"));
 
-  await event("DEMO: Sample event, community health camp", NOTE, "Demo venue, Pokhara", new Date("2026-12-05T04:15:00Z"), "/aama.jpg");
+  await event("DEMO: Sample event, community health camp", NOTE, "Demo venue, Pokhara", new Date("2026-12-05T04:15:00Z"), "/impact/impact.jpg");
   await event("DEMO: Sample event, open day for students", NOTE, "Demo venue, Kathmandu", new Date("2026-12-12T04:15:00Z"), "/education.jpg");
 
   await notice("DEMO: Sample notice, office hours update", NOTE, new Date("2026-11-05"));
@@ -105,7 +105,7 @@ async function main() {
     { url: "/construction.jpg", caption: "Demo photo: construction" },
   ]);
   await gallery("DEMO: Sample album, community health camp", [
-    { url: "/aama.jpg", caption: "Demo photo: welcoming visitors" },
+    { url: "/impact/impact.jpg", caption: "Demo photo: welcoming visitors" },
     { url: "/impact/impact.jpg", caption: "Demo photo: in the community" },
     { url: "/key%20factor/healthcare.jpg", caption: "Demo photo: health check-ups" },
     { url: "/hospital.jpg", caption: "Demo photo: hospital team" },
