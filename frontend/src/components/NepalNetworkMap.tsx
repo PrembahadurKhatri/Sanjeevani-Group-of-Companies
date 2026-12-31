@@ -63,6 +63,7 @@ export default function NepalNetworkMap({ connected = false, drawOnScroll = fals
           aria-label={`Open ${pin.city}, Nepal in Google Maps`}
           style={{ left: `${pin.x}%`, top: `${pin.y}%`, animationDelay: pin.delay }}
           data-label-position={pin.label}
+          data-mobile-label={"mobileLabel" in pin ? pin.mobileLabel : undefined}
         >
           <span className="nepal-map-pin-dot" aria-hidden="true" />
           <span className="nepal-map-pin-label">{pin.city}</span>

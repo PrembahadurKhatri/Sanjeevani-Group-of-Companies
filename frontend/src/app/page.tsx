@@ -13,6 +13,7 @@ import AboutNavMenu from "@/components/AboutNavMenu";
 import SocialLinks from "@/components/SocialLinks";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
+import StatsFlow from "@/components/StatsFlow";
 
 type DirectoryResponse = { data: Business[]; message?: string };
 type HomeStory = { image: string; alt: string; date: string; title: string; summary: string };
@@ -111,11 +112,12 @@ const homeDemoNewsroom: HomeNewsroom = {
   ],
 };
 
-function NepalStatsEmblem() {
+// Line icon for the stats cards, drawn on a 24px grid.
+function FlowIcon({ d }: { d: string }) {
   return (
-    <span className="nepal-stats-emblem" aria-hidden="true">
-      <Image src="/logo-emblem.png" alt="" fill sizes="48px" />
-    </span>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
   );
 }
 
@@ -594,28 +596,16 @@ export default function HomePage() {
               <small>Select a city marker to view its location in Google Maps.</small>
             </div>
             <NepalNetworkMap drawOnScroll />
-            <div className="reference-stats locations-stats" ref={statsRef} aria-label="Sanjeevani Group at a glance">
-              <div>
-                <strong>{statsCounts[0]}</strong>
-                <span>Businesses in<br />the group</span>
-                <NepalStatsEmblem />
-              </div>
-              <div>
-                <strong>{String(statsCounts[1]).padStart(2, "0")}</strong>
-                <span>Areas of<br />work</span>
-                <NepalStatsEmblem />
-              </div>
-              <div>
-                <strong>{String(statsCounts[2]).padStart(2, "0")}</strong>
-                <span>Shared<br />purpose</span>
-                <NepalStatsEmblem />
-              </div>
-              <div>
-                <strong>Nepal</strong>
-                <span>Rooted in<br />community</span>
-                <NepalStatsEmblem />
-              </div>
-            </div>
+            <StatsFlow
+              rootRef={statsRef}
+              label="Sanjeevani Group at a glance"
+              items={[
+                { value: statsCounts[0], label: "Businesses in the group", tone: "green", icon: <FlowIcon d="M4 21V9l6-4v16M10 21V11h10v10M4 21h16M13 14h1M17 14h1M13 17h1M17 17h1" /> },
+                { value: String(statsCounts[1]).padStart(2, "0"), label: "Areas of work", tone: "blue", icon: <FlowIcon d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /> },
+                { value: String(statsCounts[2]).padStart(2, "0"), label: "Shared purpose", tone: "amber", status: true, icon: <FlowIcon d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6zM9 12l2 2 4-4" /> },
+                { value: "Nepal", label: "Rooted in community", tone: "red", icon: <FlowIcon d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /> },
+              ]}
+            />
           </div>
         </section>
 

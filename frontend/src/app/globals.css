@@ -3290,3 +3290,181 @@ img[src*="companylogo"] { object-fit: contain !important; background: #fff; padd
 @media (prefers-reduced-motion: reduce) {
   .page-loader-ring, .page-loader-logo, .page-loader-text { animation: none; }
 }
+
+/* Homepage "at a glance" flow: raised cards joined by a running line */
+.stats-flow {
+  --flow-accent: #4f8f2a;
+  --flow-line: #c9d0d9;
+  --flow-dots: #c3cad3;
+  --flow-card-top: #ffffff;
+  --flow-card-bottom: #f1f3f6;
+  --flow-edge: #cdd3dc;
+  --flow-ink: #1c2430;
+  --flow-muted: #6b7482;
+  grid-column: 1 / -1;
+  position: relative;
+  width: 100%;
+  margin-top: 6px;
+  padding: 34px 0 56px;
+  isolation: isolate;
+}
+/* Dotted floor, tipped back in perspective like a table top. */
+.stats-flow::before {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  right: -12%;
+  bottom: -10px;
+  height: 78%;
+  background-image: radial-gradient(circle, var(--flow-dots) 1.3px, transparent 1.8px);
+  background-size: 26px 26px;
+  transform: perspective(520px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  -webkit-mask: radial-gradient(ellipse 60% 85% at 50% 60%, #000 30%, transparent 80%);
+  mask: radial-gradient(ellipse 60% 85% at 50% 60%, #000 30%, transparent 80%);
+  content: "";
+}
+.stats-flow-lines { position: absolute; z-index: 0; inset: 0; overflow: visible; pointer-events: none; transition: opacity .6s .5s; }
+.stats-flow-line { fill: none; stroke: var(--flow-line); stroke-width: 3; stroke-linecap: round; }
+.stats-flow-run { fill: none; stroke: var(--flow-accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 99999; filter: drop-shadow(0 0 5px color-mix(in oklab, var(--flow-accent) 55%, transparent)); }
+.stats-flow-dot { opacity: 0; }
+.stats-flow-dot-core { fill: var(--flow-accent); stroke: #fff; stroke-width: 2.5; }
+.stats-flow-list {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(40px, 5.5vw, 92px);
+  list-style: none;
+}
+.stats-flow-card {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: clamp(16px, 1.5vw, 22px) clamp(16px, 1.6vw, 24px) clamp(18px, 1.7vw, 26px);
+  border: 1px solid #ffffffcc;
+  border-radius: 15px;
+  background: linear-gradient(180deg, var(--flow-card-top) 0%, var(--flow-card-bottom) 100%);
+  /* Stacked hard shadows give the card a solid edge; the soft ones lift it off the floor. */
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 0 #e6e9ee,
+    1px 1px 0 var(--flow-edge), 2px 2px 0 var(--flow-edge), 3px 4px 0 var(--flow-edge), 4px 5px 0 color-mix(in oklab, var(--flow-edge) 85%, #000),
+    0 26px 30px -16px #1f2b3d33, 0 46px 60px -34px #1f2b3d40;
+  color: var(--flow-ink);
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .55s, opacity .7s;
+}
+.stats-flow-card:nth-child(1) { margin-top: 18px; }
+.stats-flow-card:nth-child(2) { margin-top: 62px; }
+.stats-flow-card:nth-child(3) { margin-top: 0; }
+.stats-flow-card:nth-child(4) { margin-top: 40px; }
+.stats-flow-card::after {
+  position: absolute;
+  z-index: -1;
+  left: 10%;
+  right: 6%;
+  bottom: -40px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #1f2b3d2e 0%, transparent 70%);
+  filter: blur(5px);
+  content: "";
+  transition: opacity .55s, transform .55s;
+}
+.stats-flow-card.is-active {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -3px 0 #e6e9ee,
+    1px 1px 0 var(--flow-edge), 2px 2px 0 var(--flow-edge), 3px 4px 0 var(--flow-edge), 4px 5px 0 color-mix(in oklab, var(--flow-edge) 85%, #000),
+    0 0 0 1.5px color-mix(in oklab, var(--flow-accent) 45%, transparent),
+    0 18px 38px -10px color-mix(in oklab, var(--flow-accent) 40%, transparent),
+    0 46px 60px -34px #1f2b3d40;
+}
+.stats-flow-card.is-active::after { opacity: .7; transform: scale(.92); }
+.stats-flow-card:hover { transform: translateY(-4px); }
+.stats-flow-head { display: flex; align-items: center; gap: 12px; }
+.stats-flow-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tone-border);
+  border-radius: 10px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  box-shadow: inset 0 1px 0 #ffffffb3;
+}
+.stats-flow-tag { min-width: 0; display: inline-flex; align-items: center; gap: 6px; color: var(--flow-muted); font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.stats-flow-card[data-tone="blue"] .stats-flow-tag,
+.stats-flow-card[data-tone="amber"] .stats-flow-tag { color: var(--tone); }
+.stats-flow-status { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 0 var(--tone); animation: stats-flow-status 1.8s ease-out infinite; }
+.stats-flow-value { display: block; margin-top: 16px; color: var(--flow-ink); font: 700 clamp(30px, 2.7vw, 42px)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.stats-flow-card[data-tone="green"] { --tone: #4f8f2a; --tone-bg: #eef7e6; --tone-border: #d5e9c4; }
+.stats-flow-card[data-tone="blue"] { --tone: #4659cf; --tone-bg: #eef0fe; --tone-border: #d8ddfb; }
+.stats-flow-card[data-tone="amber"] { --tone: #c47f0f; --tone-bg: #fff4df; --tone-border: #f4ddb2; }
+.stats-flow-card[data-tone="red"] { --tone: #d0263c; --tone-bg: #fdecee; --tone-border: #f6d0d6; }
+@keyframes stats-flow-status { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--tone) 55%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+
+/* Entry: cards rise in one after another, then the line appears. */
+html.motion-ready .stats-flow:not(.is-in) .stats-flow-card { opacity: 0; transform: translateY(26px) scale(.97); }
+html.motion-ready .stats-flow:not(.is-in) .stats-flow-lines { opacity: 0; }
+html.motion-ready .stats-flow .stats-flow-card { transition-delay: calc(var(--i) * 110ms), calc(var(--i) * 110ms), calc(var(--i) * 110ms); }
+html.motion-ready .stats-flow.is-in .stats-flow-card.is-active,
+html.motion-ready .stats-flow.is-in .stats-flow-card:hover { transition-delay: 0s; }
+
+:root[data-theme="dark"] .stats-flow {
+  --flow-line: #3a4140;
+  --flow-dots: #343a38;
+  --flow-card-top: #1d2320;
+  --flow-card-bottom: #161a18;
+  --flow-edge: #0b0d0c;
+  --flow-ink: #eef1ee;
+  --flow-muted: #a3aba6;
+  --flow-accent: #8cc63f;
+}
+:root[data-theme="dark"] .stats-flow-card { border-color: #ffffff14; box-shadow: inset 0 1px 0 #ffffff12, 1px 1px 0 #0b0d0c, 2px 2px 0 #0b0d0c, 3px 4px 0 #0b0d0c, 4px 5px 0 #000, 0 26px 30px -16px #00000080; }
+:root[data-theme="dark"] .stats-flow-card.is-active { box-shadow: inset 0 1px 0 #ffffff12, 1px 1px 0 #0b0d0c, 2px 2px 0 #0b0d0c, 3px 4px 0 #0b0d0c, 4px 5px 0 #000, 0 0 0 1.5px #8cc63f66, 0 18px 38px -10px #8cc63f40; }
+:root[data-theme="dark"] .stats-flow-icon { box-shadow: none; filter: saturate(.9) brightness(.92); }
+:root[data-theme="dark"] .stats-flow-dot-core { stroke: #141414; }
+
+@media (max-width: 1050px) and (min-width: 781px) {
+  .stats-flow-list { column-gap: 34px; }
+  .stats-flow-tag { font-size: 12.5px; }
+  .stats-flow-icon { width: 32px; height: 32px; }
+}
+
+@media (max-width: 780px) {
+  .stats-flow { margin-top: 4px; padding: 8px 0 30px; }
+  .stats-flow::before { inset: 0 -24px; height: auto; transform: none; background-size: 22px 22px; -webkit-mask: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
+  .stats-flow-list { display: flex; flex-direction: column; gap: 52px; }
+  .stats-flow-card { width: 80%; padding: 15px 18px 18px; }
+  .stats-flow-card:nth-child(n) { margin-top: 0; }
+  .stats-flow-card:nth-child(odd) { align-self: flex-start; }
+  .stats-flow-card:nth-child(even) { align-self: flex-end; }
+  .stats-flow-card::after { bottom: -30px; }
+  .stats-flow-value { margin-top: 12px; font-size: 32px; }
+
+  /* Bigger Nepal map on phones: wider than the screen, centred on the city
+     markers (the far east and west tips are cropped). */
+  .home-main .locations-panel .nepal-map,
+  .contact-page-hero .contact-network-hero-content .nepal-map {
+    width: 140vw !important;
+    max-width: none !important;
+    margin-left: calc(50% - 67.2vw);
+    justify-self: start;
+    align-self: flex-start;
+  }
+  .contact-page-hero { overflow-x: clip; }
+  .nepal-map-pin-label { font-size: 11.5px; }
+  .nepal-map-pin[data-mobile-label="below"] .nepal-map-pin-label { top: 17px; right: auto; bottom: auto; left: 50%; transform: translateX(-50%); }
+  .nepal-map-pin[data-mobile-label="above"] .nepal-map-pin-label { top: auto; right: auto; bottom: 16px; left: 50%; transform: translateX(-50%); }
+  .nepal-map-pin[data-mobile-label="below-left"] .nepal-map-pin-label { top: 17px; right: auto; bottom: auto; left: 50%; transform: translateX(-88%); }
+  .nepal-map-pin[data-mobile-label="right"] .nepal-map-pin-label { top: 50%; right: auto; bottom: auto; left: 18px; transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stats-flow-status { animation: none; }
+}

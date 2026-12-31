@@ -19,6 +19,7 @@ const remote = (src: string) => /^https?:\/\//.test(src);
 
 // The cover photo: phones get the mobile cover when one is set, and only that
 // file is downloaded (the <picture> source picks one before loading).
+/* eslint-disable @next/next/no-img-element -- getImageProps already gives optimised sources */
 function HeroPhoto({ desktop, mobile }: { desktop: string; mobile: string | null }) {
   const common = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
   const { props: wide } = getImageProps({ ...common, src: desktop, unoptimized: remote(desktop) });
