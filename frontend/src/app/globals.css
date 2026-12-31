@@ -1066,7 +1066,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 .businesses-hero-art {
   position: absolute;
   inset: 0 0 0 40%;
-  background-image: linear-gradient(90deg, #f8fbf5 0%, #f8fbf500 45%), linear-gradient(0deg, #153c3040, transparent 60%), url("/business/business.png");
+  background-image: linear-gradient(90deg, #f8fbf5 0%, #f8fbf500 45%), linear-gradient(0deg, #153c3040, transparent 60%), url("/business/business.webp");
   background-size: cover;
   background-position: center 45%;
   clip-path: ellipse(76% 92% at 80% 43%);
@@ -1255,7 +1255,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
   z-index: 0;
   inset: 0;
   clip-path: none;
-  background-image: url("/business/business.png");
+  background-image: url("/business/business.webp");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1291,7 +1291,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
   position: absolute;
   z-index: 0;
   inset: 0;
-  background-image: url("/careers/career.png");
+  background-image: url("/careers/career.webp");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -1407,11 +1407,11 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 .business-category-tile:hover .business-category-art { transform: scale(1.05); }
 .business-category-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, #071810a8 0%, #07181036 100%), linear-gradient(0deg, #071810d9 0%, transparent 72%); content: ""; }
 .business-category-tile-healthcare .business-category-art { background-image: url("/hospital.jpg"); }
-.business-category-tile-medical-colleges .business-category-art { background-image: url("/medical%20college.jpg"); }
-.business-category-tile-education .business-category-art { background-image: url("/education.jpg"); }
-.business-category-tile-agriculture .business-category-art { background-image: url("/agro.png"); }
-.business-category-tile-infrastructure .business-category-art { background-image: url("/hydro.png"); }
-.business-category-tile-business-services .business-category-art { background-image: url("/construction.jpg"); }
+.business-category-tile-medical-colleges .business-category-art { background-image: url("/medical%20college.webp"); }
+.business-category-tile-education .business-category-art { background-image: url("/education.webp"); }
+.business-category-tile-agriculture .business-category-art { background-image: url("/agro.webp"); }
+.business-category-tile-infrastructure .business-category-art { background-image: url("/hydro.webp"); }
+.business-category-tile-business-services .business-category-art { background-image: url("/construction.webp"); }
 .business-category-tile strong { max-width: 80%; font-size: 18px; font-weight: 600; line-height: 1.3; text-shadow: 0 2px 12px #07181080; }
 .business-category-arrow { width: 36px; height: 36px; position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; border: 1px solid #ffffffa0; border-radius: 50%; background: #ffffff20; color: #fff; font-size: 16px; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); transition: background .2s, transform .2s; }
 .business-category-tile:hover .business-category-arrow { transform: translate(2px, -2px); background: #8cc63f; }
@@ -1792,7 +1792,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 .contact-section { background: #fff; }
 .contact-panel { border: 1px solid #e1ead6; border-radius: 12px; background: #f5f9ef; box-shadow: 0 20px 44px -30px #29432a40; }
 .contact-form input, .contact-form textarea { border-color: #dfe7d6; background: #fff; }
-.contact-skyline { width: 100vw; position: relative; z-index: -1; flex: 0 0 auto; aspect-ratio: 2145 / 733; margin: calc(-34.17vw + 174px) 0 20px; background: url("/bg.png") center bottom / 100% auto no-repeat; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.contact-skyline { width: 100vw; position: relative; z-index: -1; flex: 0 0 auto; aspect-ratio: 2145 / 733; margin: calc(-34.17vw + 174px) 0 20px; background: url("/bg.webp") center bottom / 100% auto no-repeat; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
 .contact-page-hero .nepal-map::before { position: absolute; z-index: 0; inset: 0; background: #fff; -webkit-mask: url("/nepal-fill.svg") center / 100% 100% no-repeat; mask: url("/nepal-fill.svg") center / 100% 100% no-repeat; content: ""; }
 .contact-page-hero .nepal-map { margin-top: -24px; }
 .contact-page-hero .nepal-map::after { position: absolute; z-index: 1; inset: 0; background: url("/nepal-spark.svg") center / 100% 100% no-repeat; content: ""; pointer-events: none; }
@@ -1840,7 +1840,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 :root[data-theme="dark"] .head-office-card address, :root[data-theme="dark"] .head-office-card a { color: var(--ink); }
 
 /* Mission, vision & values hero */
-.section-page-hero.mission-page-hero { min-height: 100svh; max-height: none; margin-top: -73px; padding: 0 0 clamp(90px, 14vh, 150px); display: flex; align-items: flex-end; background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); color: #fff; }
+.section-page-hero.mission-page-hero { min-height: 100svh; max-height: none; margin-top: -73px; padding: 0 0 clamp(90px, 14vh, 150px); display: flex; align-items: flex-end; background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); color: #fff; }
 .mission-page-hero::before, .mission-page-hero::after, .mission-page-hero .hero-grid, .mission-page-hero .section-page-orbit, .mission-page-hero .section-page-number { display: none; }
 .mission-page-hero .section-page-hero-content { padding: 0; }
 .mission-page .mission-page-hero { position: sticky; top: 0; z-index: 0; }
@@ -1865,15 +1865,15 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 }
 
 /* Mission feature above footer */
-.mission-page > .mission-feature { min-height: min(92svh, 860px); display: flex; align-items: center; background: linear-gradient(90deg, #0b1b1000 30%, #0b1b1059 60%, #0b1b1099 100%), url("/aboutus/vision.png") center / cover no-repeat, #6b7376; filter: none; }
+.mission-page > .mission-feature { min-height: min(92svh, 860px); display: flex; align-items: center; background: linear-gradient(90deg, #0b1b1000 30%, #0b1b1059 60%, #0b1b1099 100%), url("/aboutus/vision.webp") center / cover no-repeat, #6b7376; filter: none; }
 .mission-feature-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; width: calc(100% - 64px); max-width: none; padding-top: clamp(120px, 20vh, 220px); padding-left: min(70%, 1180px); }
 /* Vision: sit the text a little lower and further left in the photo (desktop only). */
 @media (min-width: 781px) { .mission-page > .mission-feature:not(.mission-feature-left) .mission-feature-content { padding-top: clamp(280px, 40vh, 420px); padding-left: min(64%, 1080px); } }
 .mission-feature .mission-hero-tag { margin: 0; }
 .mission-feature .mission-hero-text { max-width: 560px; margin-top: 24px; }
-:root[data-theme="dark"] .mission-page > .mission-feature { background: linear-gradient(90deg, #0b1b1000 30%, #0b1b1059 60%, #0b1b1099 100%), url("/aboutus/vision.png") center / cover no-repeat, #6b7376; }
+:root[data-theme="dark"] .mission-page > .mission-feature { background: linear-gradient(90deg, #0b1b1000 30%, #0b1b1059 60%, #0b1b1099 100%), url("/aboutus/vision.webp") center / cover no-repeat, #6b7376; }
 @media (max-width: 780px) {
-  .mission-page > .mission-feature { min-height: 520px; align-items: flex-end; padding-bottom: 56px; background: linear-gradient(180deg, #0b1b1000 30%, #0b1b10b3 100%), url("/aboutus/vision.png") center / cover no-repeat, #6b7376; }
+  .mission-page > .mission-feature { min-height: 520px; align-items: flex-end; padding-bottom: 56px; background: linear-gradient(180deg, #0b1b1000 30%, #0b1b10b3 100%), url("/aboutus/vision.webp") center / cover no-repeat, #6b7376; }
   .mission-feature-content { padding-top: 0; padding-left: 0; }
 }
 
@@ -1962,13 +1962,13 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 /* Mission feature (image right, text left) */
 /* Mission: full-bleed photo, same section size as Vision (min-height comes from
    the shared .mission-feature rule); text sits on the left. */
-.mission-page > .mission-feature-left { background: linear-gradient(90deg, #0b1b10e6 0%, #0b1b10b3 35%, #0b1b1033 65%, #0b1b1000 100%), url("/aboutus/mission.png") center / cover no-repeat, #1a1f1c; }
-:root[data-theme="dark"] .mission-page > .mission-feature-left { background: linear-gradient(90deg, #0b1b10e6 0%, #0b1b10b3 35%, #0b1b1033 65%, #0b1b1000 100%), url("/aboutus/mission.png") center / cover no-repeat, #1a1f1c; }
+.mission-page > .mission-feature-left { background: linear-gradient(90deg, #0b1b10e6 0%, #0b1b10b3 35%, #0b1b1033 65%, #0b1b1000 100%), url("/aboutus/mission.webp") center / cover no-repeat, #1a1f1c; }
+:root[data-theme="dark"] .mission-page > .mission-feature-left { background: linear-gradient(90deg, #0b1b10e6 0%, #0b1b10b3 35%, #0b1b1033 65%, #0b1b1000 100%), url("/aboutus/mission.webp") center / cover no-repeat, #1a1f1c; }
 .mission-feature-left .mission-feature-content { width: min(1160px, calc(100% - 56px)); padding-top: 0; padding-left: 0; }
 /* Mission: text a little further left and lower on the photo (desktop only). */
 @media (min-width: 781px) { .mission-page > .mission-feature-left .mission-feature-content { width: min(1240px, calc(100% - 56px)); padding-top: clamp(140px, 22vh, 240px); } }
 @media (max-width: 780px) {
-  .mission-page > .mission-feature-left { background: linear-gradient(180deg, #0b1b1000 30%, #0b1b10cc 100%), url("/aboutus/mission.png") center / cover no-repeat, #1a1f1c; }
+  .mission-page > .mission-feature-left { background: linear-gradient(180deg, #0b1b1000 30%, #0b1b10cc 100%), url("/aboutus/mission.webp") center / cover no-repeat, #1a1f1c; }
   .mission-feature-left .mission-feature-content { width: calc(100% - 36px); }
 }
 
@@ -1980,12 +1980,12 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
   .section-page-hero.mission-page-hero.story-page-hero.about-page-hero { height: 100svh; }
   .mission-page .mission-page-hero.story-page-hero.about-page-hero { top: 0; }
 }
-.section-page-hero.mission-page-hero.story-page-hero.about-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
-.section-page-hero.mission-page-hero.story-page-hero.about-page-hero.about-us-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/aboutus/hero.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
-.section-page-hero.mission-page-hero.mvv-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.story-page-hero.about-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.story-page-hero.about-page-hero.about-us-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/aboutus/hero.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.mvv-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08b3 100%), url("/agro.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 
 /* Leadership */
-.section-page-hero.mission-page-hero.leadership-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/medical%20college.jpg") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.leadership-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/medical%20college.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 .section-page-hero.mission-page-hero.leadership-page-hero.leadership-team-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/leaderhero/leader.jpg") center 42% / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 
 
@@ -2174,7 +2174,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
   .chairman-story .leadership-reveal, .chairman-story .leadership-reveal * { animation: none !important; }
 }
 /* Community hero */
-.section-page-hero.mission-page-hero.community-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/impact/impact.jpg") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.community-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/impact/impact.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 
 /* Community gallery */
 .community-gallery { padding: 96px 0 104px; background: var(--bg); }
@@ -2255,7 +2255,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
 .newsroom-card-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Newsroom hero + notices */
-.section-page-hero.mission-page-hero.newsroom-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/news/news.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.newsroom-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/news/news.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 .newsroom-card time { color: var(--brass); font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .newsroom-notices { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; }
 .newsroom-notice { position: relative; padding: 26px 24px 24px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-top: 4px solid #8cc63f; border-radius: 0 0 18px 18px; background: linear-gradient(180deg, color-mix(in srgb, #8cc63f 8%, var(--card)) 0%, var(--card) 55%); box-shadow: 0 18px 40px -32px #1d2b2066; }
@@ -2287,7 +2287,7 @@ body.font-body :is(h1, h2, h3, h4, h5, h6, .brand-wordmark, .brand-wordmark > sp
    Safari ignores. The timeline cards keep their own solid backgrounds, so
    the drawing only shows in the open space around them. */
 .about-history { position: relative; isolation: isolate; clip-path: inset(0); }
-.about-history::before { content: ""; position: fixed; z-index: -1; inset: 0; background: url("/bg.png") center bottom / 100% auto no-repeat; pointer-events: none; }
+.about-history::before { content: ""; position: fixed; z-index: -1; inset: 0; background: url("/bg.webp") center bottom / 100% auto no-repeat; pointer-events: none; }
 .about-history-heading, .about-history-note { position: relative; }
 :root[data-theme="dark"] .about-history::before { filter: invert(1) hue-rotate(180deg) brightness(2.4) contrast(1.4) saturate(1.3); opacity: .9; }
 
@@ -2650,7 +2650,7 @@ body:has(.reference-header.is-menu-open) .gmail-contact-button { display: none; 
   }
   .businesses-page-hero .businesses-hero-art { display: none; }
   .mission-page > .mission-feature:not(.mission-feature-left) {
-    background-image: linear-gradient(180deg, #0b1b1000 20%, #0b1b10cc 100%), url("/mobilehero/vision.png");
+    background-image: linear-gradient(180deg, #0b1b1000 20%, #0b1b10cc 100%), url("/mobilehero/vision.webp");
     background-position: center;
     background-size: cover;
   }
@@ -3174,7 +3174,7 @@ body:has(.reference-header.is-menu-open) .gmail-contact-button { display: none; 
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/bg.png") center bottom / max(100%, 1100px) auto no-repeat;
+  background: url("/bg.webp") center bottom / max(100%, 1100px) auto no-repeat;
   mix-blend-mode: multiply;
   opacity: .7;
   content: "";
@@ -3191,7 +3191,7 @@ body:has(.reference-header.is-menu-open) .gmail-contact-button { display: none; 
 .site-footer-social a:hover .social-icon-cutout { fill: #c4e58a; }
 @media (max-width: 780px) { .site-footer-social { justify-content: flex-start; } }
 @media (max-width: 780px) {
-  .group-footer.site-footer::after { background: url("/bgmobile.png") center bottom / 100% auto no-repeat; }
+  .group-footer.site-footer::after { background: url("/bgmobile.webp") center bottom / 100% auto no-repeat; }
 }
 
 /* Newsroom section tabs (mobile): the band's grid column no longer grows to fit
@@ -3215,7 +3215,7 @@ body:has(.reference-header.is-menu-open) .gmail-contact-button { display: none; 
 }
 
 /* Gallery hero: its own photo (the Newsroom hero keeps news.png) */
-.section-page-hero.mission-page-hero.newsroom-page-hero.gallery-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/news/gallery.png") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
+.section-page-hero.mission-page-hero.newsroom-page-hero.gallery-page-hero { background: linear-gradient(180deg, #050f0880 0%, #050f0814 30%, #050f0826 60%, #050f08c4 100%), url("/news/gallery.webp") center / cover no-repeat, linear-gradient(160deg, #0f2416, #1d4a24); }
 
 /* YouTube cards (Newsroom YouTube section and Gallery videos): premium finish */
 .newsroom-video { isolation: isolate; border-radius: 20px; box-shadow: 0 22px 44px -30px #0b1b10a6; transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }

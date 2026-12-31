@@ -21,7 +21,7 @@ export const chairmanSocials = placeholderSocials;
 export type Leader = { slug: string; name: string; role: string; photo: string; socials: LeaderSocials };
 
 export const leadershipBoard: Leader[] = [
-  { slug: "chairman", name: "C.A. Khuma Parsad Aryal", role: "Chairman", photo: "/khumaa.jpeg", socials: chairmanSocials },
+  { slug: "chairman", name: "C.A. Khuma Parsad Aryal", role: "Chairman", photo: "/khumaa.webp", socials: chairmanSocials },
   { slug: "santosh-kumar-khanal", name: "Santosh Kumar Khanal", role: "Director", photo: "/santosh-kumar-khanal.jpg", socials: placeholderSocials },
   { slug: "bhesh-raj-aryal", name: "Bhesh Raj Aryal", role: "Director", photo: "", socials: placeholderSocials },
 ];

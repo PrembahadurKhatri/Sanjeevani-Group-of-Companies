@@ -9,7 +9,7 @@ const businessLogos: Record<string, string> = {
   "mount everest school": "/companylogo/Mount-Everest-Boarding-School.png",
   "nepalgunj medical college": "/companylogo/nepalgunj medical college.png",
   "om agro": "/companylogo/om agro pvt ltd.jpeg",
-  "sanjeevani hospital, nepalgunj": "/companylogo/sanjevani hospital nepalgunj.png",
+  "sanjeevani hospital, nepalgunj": "/companylogo/sanjevani hospital nepalgunj.webp",
   "sanjeevani hospital, pokhara": "/companylogo/sanjeevani hospital pokhara.png",
   "sanjeevani institute of advance science and teaching hospital": "/companylogo/sanjeevani institute of advanced studeis and teaching hospital.jpg",
   "sanjeevani developers": "/companylogo/sanjevani debelopers.jpg",

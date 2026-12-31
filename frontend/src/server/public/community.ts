@@ -21,7 +21,7 @@ export async function loadCommunity(): Promise<CommunityData> {
       t.image ? [{ type: "photo", src: t.image.url, alt: t.altText ?? "" }] : t.text ? [{ type: "text", text: t.text }] : []);
     return {
       programs: programs.length
-        ? programs.map((p) => ({ name: p.name, logo: p.logo?.url, photo: p.photo?.url ?? "/key%20factor/edu.jpg", tagline: p.tagline ?? undefined, description: p.description, website: p.websiteUrl ?? "" }))
+        ? programs.map((p) => ({ name: p.name, logo: p.logo?.url, photo: p.photo?.url ?? "/key%20factor/edu.webp", tagline: p.tagline ?? undefined, description: p.description, website: p.websiteUrl ?? "" }))
         : null,
       gallery: gallery.length ? gallery : null,
     };

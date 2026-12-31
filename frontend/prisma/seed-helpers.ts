@@ -51,7 +51,7 @@ export function isPlaceholder(value: string | undefined | null): boolean {
 }
 
 // Public-folder paths are stored URL-encoded in the data files
-// ("/key%20factor/edu.jpg"); the storage key keeps the decoded path.
+// ("/key%20factor/edu.webp"); the storage key keeps the decoded path.
 export function localMediaKey(url: string): string {
   try {
     return decodeURI(url);

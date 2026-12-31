@@ -59,7 +59,7 @@ html, body { overflow-x: clip; }
 /* The bg.png skyline, pinned to the bottom of the viewport while the directory
    scrolls over it (same treatment as the About Us page). A fixed layer clipped
    to the section, since background-attachment: fixed is ignored on iOS. */
-.bx-directory::before { position: fixed; z-index: -1; inset: 0; background: url("/bg.png") center bottom / 100% auto no-repeat; content: ""; pointer-events: none; }
+.bx-directory::before { position: fixed; z-index: -1; inset: 0; background: url("/bg.webp") center bottom / 100% auto no-repeat; content: ""; pointer-events: none; }
 :root[data-theme="dark"] .bx-directory::before { filter: invert(1) hue-rotate(180deg) brightness(2.4) contrast(1.4) saturate(1.3); opacity: 0.9; }
 .bx-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--gap-columns); }
 .bx-head h2 { max-width: 16ch; color: var(--bx-ink-2); font-size: var(--text-section); font-weight: 600; line-height: 1.08; }

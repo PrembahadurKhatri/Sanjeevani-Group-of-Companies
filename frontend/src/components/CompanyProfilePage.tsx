@@ -202,7 +202,7 @@ export default function CompanyProfilePage({ data }: { data: CompanyProfileData 
   const has = (key: SectionKey) => data.sections.some((s) => s.key === key);
   const intro = c.fullDescription ? paragraphs(c.fullDescription) : [];
   const md = data.leaders.flatMap((g) => g.people).find((p) => p.managingDirector);
-  const mdPhoto = md?.photo?.url ?? data.chairman?.photo?.url ?? "/chairman.png";
+  const mdPhoto = md?.photo?.url ?? data.chairman?.photo?.url ?? "/chairman.webp";
   const primary = c.locations.find((l) => l.isPrimary) ?? c.locations[0];
   const branches = c.locations.filter((l) => l !== primary);
   const otherLocations = has("branches") ? [] : branches;
@@ -373,7 +373,7 @@ export default function CompanyProfilePage({ data }: { data: CompanyProfileData 
           <div className="cxp-reveal"><SectionHead id="leadership" eyebrow={EYEBROW.leadership} label={label("leadership")} intro={`The people guiding ${c.shortName ?? c.name} as part of Sanjeevani Group.`} /></div>
           <div className="cxp-leader-grid cxp-reveal">
             <LeaderFeature
-              photo={data.chairman?.photo?.url ?? "/chairman.png"}
+              photo={data.chairman?.photo?.url ?? "/chairman.webp"}
               name={data.chairman?.name ?? "C.A. Khuma Parsad Aryal"}
               role="Chairman"
               org="Sanjeevani Group"
