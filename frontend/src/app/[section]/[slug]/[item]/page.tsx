@@ -15,7 +15,22 @@ const isNewsKind = (value: string): value is NewsKind => value in NEWS_KINDS;
 //   /newsroom/<kind>/<article>     one published news article or press release
 export const revalidate = 60;
 
+// Adds a canonical link and a search description to every sub-page.
 export async function generateMetadata(
+  props: { params: Promise<{ section: string; slug: string; item: string }> }
+) {
+  const params = await props.params;
+  const m = (await baseMetadata(props)) as { title?: unknown; description?: string; robots?: unknown; openGraph?: object };
+  const description = m.description ?? (params.section === "careers" ? `Apply for ${(m.title as string || "").replace(/ \|.*$/, "")} at Sanjeevani Group of Companies, Nepal. Read the job details and apply online.` : undefined);
+  return {
+    ...m,
+    ...(description ? { description } : {}),
+    alternates: { canonical: `/${params.section}/${params.slug}/${params.item}` },
+    openGraph: { title: m.title as string, ...(description ? { description } : {}), url: `/${params.section}/${params.slug}/${params.item}`, siteName: "Sanjeevani Group of Companies", images: ["/og-image.jpg"], ...(m.openGraph ?? {}) },
+  };
+}
+
+async function baseMetadata(
   props: { params: Promise<{ section: string; slug: string; item: string }> }
 ) {
   const params = await props.params;
