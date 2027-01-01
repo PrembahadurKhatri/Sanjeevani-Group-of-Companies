@@ -673,9 +673,9 @@ export default function SectionPage({ section, companySlug, leaderSlug, careerAr
             ) : (
               <Link className={item.href === `/${section}` ? "is-current" : ""} href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>
             ))}
-            <SocialLinks className="mobile-nav-social-links" />
+            <SocialLinks className="mobile-nav-social-links" hide={["LinkedIn"]} />
           </nav>
-          <SocialLinks className="header-social-links" />
+          <SocialLinks className="header-social-links" hide={["LinkedIn"]} />
           <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>

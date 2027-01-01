@@ -3295,7 +3295,6 @@ img[src*="companylogo"] { object-fit: contain !important; background: #fff; padd
 .stats-flow {
   --flow-accent: #4f8f2a;
   --flow-line: #c9d0d9;
-  --flow-dots: #c3cad3;
   --flow-card-top: #ffffff;
   --flow-card-bottom: #f1f3f6;
   --flow-edge: #cdd3dc;
@@ -3307,22 +3306,6 @@ img[src*="companylogo"] { object-fit: contain !important; background: #fff; padd
   margin-top: 6px;
   padding: 34px 0 56px;
   isolation: isolate;
-}
-/* Dotted floor, tipped back in perspective like a table top. */
-.stats-flow::before {
-  position: absolute;
-  z-index: -1;
-  left: -12%;
-  right: -12%;
-  bottom: -10px;
-  height: 78%;
-  background-image: radial-gradient(circle, var(--flow-dots) 1.3px, transparent 1.8px);
-  background-size: 26px 26px;
-  transform: perspective(520px) rotateX(58deg);
-  transform-origin: 50% 100%;
-  -webkit-mask: radial-gradient(ellipse 60% 85% at 50% 60%, #000 30%, transparent 80%);
-  mask: radial-gradient(ellipse 60% 85% at 50% 60%, #000 30%, transparent 80%);
-  content: "";
 }
 .stats-flow-lines { position: absolute; z-index: 0; inset: 0; overflow: visible; pointer-events: none; transition: opacity .6s .5s; }
 .stats-flow-line { fill: none; stroke: var(--flow-line); stroke-width: 3; stroke-linecap: round; }
@@ -3418,7 +3401,6 @@ html.motion-ready .stats-flow.is-in .stats-flow-card:hover { transition-delay: 0
 
 :root[data-theme="dark"] .stats-flow {
   --flow-line: #3a4140;
-  --flow-dots: #343a38;
   --flow-card-top: #1d2320;
   --flow-card-bottom: #161a18;
   --flow-edge: #0b0d0c;
@@ -3439,7 +3421,6 @@ html.motion-ready .stats-flow.is-in .stats-flow-card:hover { transition-delay: 0
 
 @media (max-width: 780px) {
   .stats-flow { margin-top: 4px; padding: 8px 0 30px; }
-  .stats-flow::before { inset: 0 -24px; height: auto; transform: none; background-size: 22px 22px; -webkit-mask: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
   .stats-flow-list { display: flex; flex-direction: column; gap: 52px; }
   .stats-flow-card { width: 80%; padding: 15px 18px 18px; }
   .stats-flow-card:nth-child(n) { margin-top: 0; }

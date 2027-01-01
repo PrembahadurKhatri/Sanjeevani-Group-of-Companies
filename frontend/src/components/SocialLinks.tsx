@@ -21,10 +21,11 @@ const socialLinks = [
   },
 ];
 
-export default function SocialLinks({ className = "" }: { className?: string }) {
+// `hide` leaves out networks by name (the header shows no LinkedIn).
+export default function SocialLinks({ className = "", hide = [] }: { className?: string; hide?: string[] }) {
   return (
     <div className={`reference-social-links ${className}`.trim()} aria-label="Social media">
-      {socialLinks.map(({ name, href, icon }) => (
+      {socialLinks.filter(({ name }) => !hide.includes(name)).map(({ name, href, icon }) => (
         <a href={href} key={name} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             {icon}

@@ -473,9 +473,9 @@ export default function HomePage() {
             ) : (
               <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
             ))}
-            <SocialLinks className="mobile-nav-social-links" />
+            <SocialLinks className="mobile-nav-social-links" hide={["LinkedIn"]} />
           </nav>
-          <SocialLinks className="header-social-links" />
+          <SocialLinks className="header-social-links" hide={["LinkedIn"]} />
           <ThemeSwitcher />
           <button className="reference-menu" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button>
         </div>
