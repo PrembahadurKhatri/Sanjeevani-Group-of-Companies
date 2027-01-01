@@ -32,6 +32,7 @@ import { getYouTubeId } from "@/data/newsroom";
 import SocialLinks from "@/components/SocialLinks";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import NepalNetworkMap from "@/components/NepalNetworkMap";
+import { desktopPageHeroImages, mobilePageHeroImages } from "@/lib/hero-images";
 import { faqs } from "@/data/faqs";
 
 const navigation = [
@@ -44,31 +45,7 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
-const mobilePageHeroImages: Record<string, string> = {
-  "about-us": "/mobilehero/aboutus.webp",
-  "our-story": "/mobilehero/aboutus.webp",
-  businesses: "/herosection/bus.webp",
-  community: "/mobilehero/community.webp",
-  "mission-vision-values": "/mobilehero/missionhero.webp",
-  newsroom: "/mobilehero/newss.webp",
-  gallery: "/news/gallerymobile.webp",
-};
 
-// Each page's desktop banner photo (set as a CSS background in globals.css).
-// Listed here too so the browser can start downloading it immediately instead
-// of waiting until the stylesheet has loaded and the banner is laid out.
-const desktopPageHeroImages: Record<string, string> = {
-  "about-us": "/hero/page-about.webp",
-  "our-story": "/hero/page-story.webp",
-  "mission-vision-values": "/hero/page-story.webp",
-  leadership: "/hero/page-team.webp",
-  chairman: "/hero/page-leadership.webp",
-  businesses: "/hero/page-businesses.webp",
-  community: "/hero/page-community.webp",
-  newsroom: "/hero/page-newsroom.webp",
-  gallery: "/hero/page-gallery.webp",
-  careers: "/hero/page-careers.webp",
-};
 
 
 // TODO: add each foundation's real logo (in /public), photo, description and website.

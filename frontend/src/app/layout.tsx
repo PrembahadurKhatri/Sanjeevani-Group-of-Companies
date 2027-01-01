@@ -8,6 +8,7 @@ import "./gallery.css";
 import "./company-profile.css";
 import VisitTracker from "@/components/VisitTracker";
 import MotionReady from "@/components/MotionReady";
+import HeroWarmup from "@/components/HeroWarmup";
 
 import { siteDescription, siteName, siteOrigin } from "@/lib/site";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <VisitTracker />
         <MotionReady />
+        <HeroWarmup />
         {children}
       </body>
     </html>
