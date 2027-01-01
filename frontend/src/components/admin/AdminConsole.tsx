@@ -309,10 +309,11 @@ function Dashboard({ me, onOpen, companyId = "" }: { me: Me; onOpen: (tab: TabKe
             <li key={f.key}>
               <button type="button" className="adm-figure" onClick={() => onOpen(f.tab)} aria-busy={f.value === null}>
                 <span className="adm-figure-head">
-                  <span className="adm-figure-label">{f.label}</span>
                   <span className="adm-figure-icon" aria-hidden="true">{TABS.find((t) => t.key === f.tab)?.icon}</span>
+                  <span className="adm-figure-label">{f.label}</span>
                 </span>
                 <span className="adm-figure-value num">{f.value ?? <span className="adm-skeleton" aria-hidden="true" />}</span>
+                <span className="adm-figure-go" aria-hidden="true">{icon("M5 12h14M13 6l6 6-6 6")}</span>
                 {f.note && f.value !== null && <span className="adm-figure-note">{f.note}</span>}
               </button>
             </li>
