@@ -3449,3 +3449,6 @@ html.motion-ready .stats-flow.is-in .stats-flow-card:hover { transition-delay: 0
 @media (prefers-reduced-motion: reduce) {
   .stats-flow-status { animation: none; }
 }
+
+/* Home page: one background for every section below the hero. */
+.home-main .key-sectors-section, .home-main .impact-section { background: var(--bg-soft); }
